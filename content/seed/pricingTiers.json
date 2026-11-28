@@ -1,0 +1,33 @@
+[
+  {
+    "id": "clinic",
+    "name": "Clinic",
+    "price": "",
+    "period": "",
+    "description": "For single-site practices getting off paper.",
+    "features": ["Patients, appointments & queue", "EHR, vitals & prescriptions", "Billing & patient portal"],
+    "cta": { "label": "Talk to us", "href": "/#demo" },
+    "highlighted": false
+  },
+  {
+    "id": "hospital",
+    "name": "Hospital",
+    "price": "",
+    "period": "",
+    "description": "Every module, every role, one hospital.",
+    "features": ["All 19 modules & 8 portals", "Lab, pharmacy & inventory", "Insurance claims & analytics"],
+    "cta": { "label": "Book a demo", "href": "/#demo" },
+    "highlighted": true,
+    "badge": "Most complete"
+  },
+  {
+    "id": "network",
+    "name": "Network",
+    "price": "",
+    "period": "",
+    "description": "Multi-hospital groups with central control.",
+    "features": ["Super Admin across hospitals", "Per-hospital branding & settings", "Network-wide audit & reporting"],
+    "cta": { "label": "Contact sales", "href": "/#demo" },
+    "highlighted": false
+  }
+]

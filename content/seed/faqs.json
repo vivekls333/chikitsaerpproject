@@ -1,0 +1,38 @@
+[
+  {
+    "id": "what-is",
+    "question": "What is Chikitsa ERP?",
+    "answer": "Chikitsa ERP is a web-based hospital management system. Its 19 integrated modules cover patients, doctors, staff, appointments, visits, medical records, vitals, clinical notes, prescriptions, laboratory, billing, insurance claims, inventory, notifications, audit logging, reports and settings. Every department works on the same real-time patient record.",
+    "draft": true
+  },
+  {
+    "id": "multi-hospital",
+    "question": "Can one installation run several hospitals?",
+    "answer": "Yes. A Super Admin portal manages multiple hospitals from one place, while each hospital keeps its own departments, wards, staff, settings and branding. Access is scoped per hospital, and reporting and audit work network-wide.",
+    "draft": true
+  },
+  {
+    "id": "data-security",
+    "question": "How is patient data protected?",
+    "answer": "Sensitive clinical fields are encrypted at rest with AES-256, and the application runs over HTTPS only in production. Admin roles must use two-factor sign-in (TOTP), and accounts lock after repeated failed attempts. Role-based permissions are checked on every record. Every view, change and export is written to an immutable audit log with before/after values, IP address and timestamp.",
+    "draft": true
+  },
+  {
+    "id": "hipaa",
+    "question": "Is Chikitsa ERP HIPAA certified?",
+    "answer": "There is no official HIPAA certification for software. Chikitsa ERP is built to support HIPAA and India's DPDP Act requirements, with encryption at rest, role-based access, two-factor authentication and full access auditing. Compliance also depends on how each hospital configures and operates the system, and we can walk your team through the controls during a demo.",
+    "draft": true
+  },
+  {
+    "id": "rollout",
+    "question": "How long does it take to go live?",
+    "answer": "Our standard rollout plan runs 16 weeks in six phases: foundation, core modules, clinical, lab and billing, administration, and launch. Each phase ships working modules your teams can start using before the next one begins.",
+    "draft": true
+  },
+  {
+    "id": "integrations",
+    "question": "Can Chikitsa ERP connect to our other systems?",
+    "answer": "Chikitsa ERP exposes a versioned REST API (v1) with token-based authentication, so it can exchange data with other hospital systems. Email, SMS and in-app notifications are built in. Tell us what you need to connect and we'll cover it in your demo.",
+    "draft": true
+  }
+]

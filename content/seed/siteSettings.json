@@ -1,0 +1,129 @@
+{
+  "siteName": "Chikitsa ERP",
+  "tagline": "The operating system for the modern hospital.",
+  "defaultSeo": {
+    "title": "Chikitsa ERP | Hospital Management System",
+    "description": "Hospital management system that unifies patients, doctors, appointments, labs, pharmacy and billing — from one clinic to a multi-hospital network."
+  },
+  "nap": {
+    "legalName": "",
+    "street": "",
+    "locality": "",
+    "region": "",
+    "postalCode": "",
+    "country": "IN",
+    "phone": "",
+    "email": ""
+  },
+  "geo": {
+    "lat": null,
+    "lng": null
+  },
+  "openingHours": [],
+  "gbpUrl": "",
+  "mapEmbedUrl": "",
+  "socials": [],
+  "currency": "INR",
+  "locale": "en-IN",
+  "nav": [
+    {
+      "label": "Platform",
+      "href": "/#platform"
+    },
+    {
+      "label": "Live demo",
+      "href": "/#dashboards"
+    },
+    {
+      "label": "Intelligence",
+      "href": "/#ai"
+    },
+    {
+      "label": "Clinical",
+      "href": "/#patients"
+    },
+    {
+      "label": "Finance",
+      "href": "/#billing"
+    },
+    {
+      "label": "Security",
+      "href": "/#security"
+    }
+  ],
+  "footerColumns": [
+    {
+      "title": "Platform",
+      "links": [
+        {
+          "label": "Modules",
+          "href": "/#platform"
+        },
+        {
+          "label": "Dashboards",
+          "href": "/#dashboards"
+        },
+        {
+          "label": "Intelligence",
+          "href": "/#ai"
+        },
+        {
+          "label": "Analytics",
+          "href": "/#analytics"
+        }
+      ]
+    },
+    {
+      "title": "Clinical",
+      "links": [
+        {
+          "label": "Patients",
+          "href": "/#patients"
+        },
+        {
+          "label": "Doctor portal",
+          "href": "/#doctors"
+        },
+        {
+          "label": "Laboratory",
+          "href": "/#lab"
+        },
+        {
+          "label": "Pharmacy",
+          "href": "/#pharmacy"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "Security",
+          "href": "/#security"
+        },
+        {
+          "label": "Rollout",
+          "href": "/#rollout"
+        },
+        {
+          "label": "Plans",
+          "href": "/#plans"
+        },
+        {
+          "label": "FAQ",
+          "href": "/#faq"
+        },
+        {
+          "label": "Book a demo",
+          "href": "/#demo"
+        }
+      ]
+    }
+  ],
+  "legalLinks": [],
+  "announcementBar": {
+    "enabled": false,
+    "text": "",
+    "href": ""
+  }
+}

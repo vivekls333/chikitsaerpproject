@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chikitsa ERP — The operating system for the modern hospital</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#04060c}
+a{color:#9cc4ff;text-decoration:none}a:hover{color:#ffffff}
+.site{--bg:#04060c;--tx:#e8eefc;--mu:#9aabcb;--dim:#7d8db0;--ln:rgba(148,180,255,.13);--gl:rgba(255,255,255,.035);font-family:Inter,system-ui,sans-serif;color:var(--tx);background:var(--bg);position:relative;overflow-x:clip;line-height:1.55;-webkit-font-smoothing:antialiased}
+.site *{box-sizing:border-box}
+.site ::selection{background:color-mix(in oklab,var(--a) 55%,transparent);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.disp{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.025em}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+/* ambient background */
+.gridbg{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(120,160,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.055) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 30%,#000 60%,rgba(0,0,0,.3) 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,-60px) scale(1.15)}100%{transform:translate(-60px,40px) scale(.95)}}
+/* scroll progress */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--a2),var(--a),#c4b5fd)}
+@supports (animation-timeline: scroll()){.prog{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+/* reveal on scroll */
+@supports (animation-timeline: view()){
+.rv{animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+.rvl{animation:rvL linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.rvr{animation:rvR linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.rvz{animation:rvZ linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+.par{animation:par linear both;animation-timeline:view()}
+.coreScroll{animation:coreOut linear both;animation-timeline:scroll(root);animation-range:0 900px}
+}
+@keyframes rvIn{from{opacity:0;transform:translateY(56px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rvL{from{opacity:0;transform:translateX(-70px) rotateY(12deg)}to{opacity:1;transform:none}}
+@keyframes rvR{from{opacity:0;transform:translateX(70px) rotateY(-12deg)}to{opacity:1;transform:none}}
+@keyframes rvZ{from{opacity:0;transform:perspective(1200px) rotateX(28deg) scale(.86) translateY(80px)}to{opacity:1;transform:perspective(1200px) rotateX(0) scale(1)}}
+@keyframes par{from{transform:translateY(60px)}to{transform:translateY(-60px)}}
+@keyframes coreOut{to{transform:translateY(160px) scale(.82);opacity:.25;filter:blur(3px)}}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:rgba(4,6,12,.62);border-bottom:1px solid var(--ln)}
+.navin{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#fff;letter-spacing:-.02em}
+.logo:hover{color:#fff}
+.logomark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--a2),var(--a),#a78bfa,var(--a2));box-shadow:0 0 24px color-mix(in oklab,var(--a) 60%,transparent);animation:spin 12s linear infinite}
+.logomark span{width:18px;height:18px;border-radius:6px;background:#04060c;display:grid;place-items:center}
+.navlinks{display:flex;gap:4px;flex:1}
+.navlinks a{color:var(--mu);font-size:14px;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.navlinks a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;place-items:center}
+.mmenu{display:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:0;font-family:Inter,sans-serif;position:relative;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s;white-space:nowrap}
+.btnP{color:#04060c;background:linear-gradient(120deg,var(--a2),var(--a));box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 10px 40px -8px color-mix(in oklab,var(--a) 70%,transparent)}
+.btnP:hover{color:#04060c;transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 16px 50px -6px color-mix(in oklab,var(--a) 90%,transparent)}
+.btnG{color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--ln);backdrop-filter:blur(10px)}
+.btnG:hover{color:#fff;background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn svg{transition:transform .25s}.btn:hover svg{transform:translateX(3px)}
+/* glass */
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid var(--ln);border-radius:22px;backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.spot{position:relative;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),color-mix(in oklab,var(--a) 22%,transparent),transparent 45%)}
+.spot:hover::before{opacity:1}
+.spot:hover{border-color:color-mix(in oklab,var(--a) 45%,transparent)}
+/* section heads */
+.sec{padding:130px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in oklab,var(--a2) 70%,#fff)}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;box-shadow:0 0 10px currentColor}
+.h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 18px;font-weight:600;color:#fff}
+.lead{font-size:clamp(16px,1.5vw,18.5px);color:var(--mu);max-width:640px;margin:0}
+.grad{background:linear-gradient(100deg,#fff 10%,color-mix(in oklab,var(--a2) 80%,#fff) 40%,var(--a) 65%,#c4b5fd 90%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+/* hero */
+.hero{position:relative;padding:70px 0 40px;min-height:820px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font-size:13px;color:var(--mu)}
+.pill b{font-weight:600;color:#04060c;background:linear-gradient(120deg,var(--a2),var(--a));padding:3px 9px;border-radius:999px;font-size:11.5px;letter-spacing:.04em}
+.h1{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(44px,6.6vw,92px);line-height:.98;letter-spacing:-.045em;margin:26px 0 24px;color:#fff}
+.heroP{font-size:clamp(17px,1.6vw,20px);color:var(--mu);max-width:560px;margin:0 0 36px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border:1px solid var(--ln);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.02)}
+.stat{padding:18px 18px;border-right:1px solid var(--ln)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;color:#fff;letter-spacing:-.03em}
+.stat span{font-size:12.5px;color:var(--dim)}
+/* hero 3D stage */
+.stage{position:relative;height:620px;perspective:1400px}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(var(--hy,0) * -9deg)) rotateY(calc(var(--hx,0) * 12deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.orb{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,color-mix(in oklab,var(--a2) 85%,#fff) 12%,var(--a) 45%,#1e1b4b 85%);box-shadow:0 0 80px 10px color-mix(in oklab,var(--a) 55%,transparent),0 0 180px 40px color-mix(in oklab,var(--a2) 25%,transparent),inset -18px -22px 40px rgba(0,0,30,.6);animation:breathe 5s ease-in-out infinite;transform:translateZ(0)}
+.orb::after{content:"";position:absolute;inset:-28px;border-radius:50%;border:1px solid color-mix(in oklab,var(--a2) 50%,transparent);animation:ping 3.2s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes breathe{50%{transform:scale(1.06);filter:brightness(1.15)}}
+@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(2.1);opacity:0}}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;transform-style:preserve-3d}
+.ring i{position:absolute;inset:0;border-radius:50%;border:1px solid color-mix(in oklab,var(--a) 50%,transparent);box-shadow:0 0 30px -6px color-mix(in oklab,var(--a) 60%,transparent),inset 0 0 30px -10px color-mix(in oklab,var(--a2) 60%,transparent)}
+.ring i::before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;top:-5px;left:50%;margin-left:-5px;background:#fff;box-shadow:0 0 14px 4px var(--a2)}
+.r1{width:290px;height:290px;margin:-145px 0 0 -145px;transform:rotateX(72deg) rotateY(-8deg)}
+.r2{width:420px;height:420px;margin:-210px 0 0 -210px;transform:rotateX(68deg) rotateY(14deg)}
+.r3{width:560px;height:560px;margin:-280px 0 0 -280px;transform:rotateX(76deg) rotateY(-4deg)}
+.r1 i{animation:spin 10s linear infinite}.r2 i{animation:spin 18s linear infinite reverse;border-style:dashed}.r3 i{animation:spin 30s linear infinite;border-color:rgba(196,181,253,.3)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{position:absolute;padding:14px 16px;border-radius:18px;min-width:180px;animation:bob 7s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.fc1{left:-2%;top:9%;transform:translateZ(120px)}
+.fc2{right:-3%;top:20%;transform:translateZ(70px);animation-delay:-2s}
+.fc3{left:4%;bottom:12%;transform:translateZ(90px);animation-delay:-4s}
+.fc4{right:2%;bottom:5%;transform:translateZ(150px);animation-delay:-1s}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ecg path{stroke-dasharray:420;stroke-dashoffset:420;animation:ecg 2.6s linear infinite}
+@keyframes ecg{60%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#86efac}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.floor{position:absolute;left:-20%;right:-20%;bottom:-60px;height:320px;z-index:1;pointer-events:none;background-image:linear-gradient(color-mix(in oklab,var(--a) 35%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in oklab,var(--a) 35%,transparent) 1px,transparent 1px);background-size:56px 56px;transform:perspective(500px) rotateX(64deg);transform-origin:50% 0;mask-image:linear-gradient(transparent,#000 30%,transparent 95%);animation:floor 3s linear infinite;opacity:.45}
+@keyframes floor{to{background-position:0 56px}}
+/* marquee */
+.marq{overflow:hidden;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:rgba(255,255,255,.015);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mtrack{display:flex;gap:56px;width:max-content;padding:22px 0;animation:marq 40s linear infinite}
+.marq:hover .mtrack{animation-play-state:paused}
+.mtrack span{font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--dim);display:inline-flex;align-items:center;gap:56px;white-space:nowrap}
+.mtrack span::after{content:"";width:6px;height:6px;border-radius:50%;background:color-mix(in oklab,var(--a) 70%,transparent);box-shadow:0 0 10px var(--a)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.03);color:var(--mu);font:500 14px Inter,sans-serif;cursor:pointer;transition:all .25s}
+.tab:hover{color:#fff;border-color:color-mix(in oklab,var(--a) 40%,transparent)}
+.tab.on{color:#04060c;background:linear-gradient(120deg,var(--a2),var(--a));border-color:transparent;box-shadow:0 8px 30px -8px color-mix(in oklab,var(--a) 80%,transparent)}
+/* module grid */
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.mcard{padding:22px;border-radius:20px;min-height:178px;display:flex;flex-direction:column;gap:12px;animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,color-mix(in oklab,var(--a) 40%,transparent),color-mix(in oklab,var(--a2) 18%,transparent));border:1px solid color-mix(in oklab,var(--a) 40%,transparent);box-shadow:0 0 24px -6px color-mix(in oklab,var(--a) 70%,transparent)}
+.mnum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+.mcard h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;color:#fff;letter-spacing:-.01em}
+.mcard p{margin:0;font-size:14px;color:var(--mu)}
+/* dashboard preview */
+.dash{margin-top:40px;border-radius:26px;overflow:hidden;padding:0}
+.dbar{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--ln);background:rgba(0,0,0,.25)}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:#2a3350}.dots i:nth-child(1){background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#4ade80}
+.url{flex:1;max-width:440px;height:32px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid var(--ln);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12.5px;color:var(--dim)}
+.dbody{display:flex;min-height:540px}
+.dside{width:220px;flex:none;border-right:1px solid var(--ln);padding:20px 14px;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.18)}
+.dside div{padding:10px 12px;border-radius:10px;font-size:13.5px;color:var(--mu)}
+.dside div.first{background:color-mix(in oklab,var(--a) 18%,transparent);color:#fff;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--a) 35%,transparent)}
+.dmain{flex:1;min-width:0;padding:24px;display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{padding:16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--ln);animation:pop .45s both}
+.kpi strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:26px;color:#fff;font-weight:600;letter-spacing:-.02em;margin:6px 0 2px}
+.delta{font-size:12px;color:#86efac}
+.drow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.panel{padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--ln)}
+.ptitle{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:#fff;margin-bottom:16px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:190px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:38px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--a2),color-mix(in oklab,var(--a) 70%,transparent));box-shadow:0 0 20px -4px color-mix(in oklab,var(--a) 70%,transparent);transition:height .7s cubic-bezier(.2,.8,.2,1)}
+.bar span{font-size:11px;color:var(--dim)}
+.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ln);font-size:13.5px;animation:pop .45s both}
+.li:last-child{border-bottom:0}
+.av{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:600;background:rgba(255,255,255,.07);color:#fff}
+.tag{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.t-ok{background:rgba(74,222,128,.13);color:#86efac}.t-warn{background:rgba(251,191,36,.14);color:#fcd34d}.t-alert{background:rgba(248,113,113,.15);color:#fca5a5}.t-info{background:color-mix(in oklab,var(--a) 20%,transparent);color:#bfdbfe}
+.perm{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--ln);color:var(--mu);display:inline-flex;gap:7px;align-items:center}
+.chip.yes{border-color:rgba(74,222,128,.3);color:#bbf7d0}.chip.no{border-color:rgba(248,113,113,.28);color:#fecaca}
+/* split feature sections */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px;align-items:center}
+.split.flip{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.flist{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:14px}
+.flist li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--mu)}
+.flist li b{color:#fff;font-weight:600}
+.chk{width:24px;height:24px;flex:none;border-radius:8px;display:grid;place-items:center;background:color-mix(in oklab,var(--a2) 18%,transparent);color:color-mix(in oklab,var(--a2) 70%,#fff);border:1px solid color-mix(in oklab,var(--a2) 35%,transparent)}
+.mock{padding:22px;position:relative}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.small{font-size:12.5px;color:var(--dim)}
+.field{padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--ln);font-size:13.5px;color:var(--tx)}
+.tl{position:relative;padding-left:22px;display:grid;gap:14px;margin-top:6px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--a2),transparent)}
+.tl div{position:relative;font-size:13px;color:var(--mu)}
+.tl div::before{content:"";position:absolute;left:-20px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--a2);box-shadow:0 0 10px var(--a2)}
+.tl b{color:#fff;font-weight:500}
+.phone{position:absolute;right:-26px;bottom:-60px;width:220px;border-radius:34px;padding:10px;background:linear-gradient(160deg,#1a2240,#070a14);border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -20px rgba(0,0,0,.9),0 0 60px -20px var(--a);transform:rotate(4deg) translateZ(40px);animation:bob 8s ease-in-out infinite}
+.screen{border-radius:26px;background:#060912;padding:16px 14px;display:grid;gap:10px;border:1px solid var(--ln)}
+.notch{width:70px;height:6px;border-radius:9px;background:#1b2340;margin:0 auto 4px}
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px;position:relative}
+.steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.step{appearance:none;border:1px solid var(--ln);background:rgba(255,255,255,.03);border-radius:14px;padding:14px 10px;color:var(--mu);font:500 12.5px Inter,sans-serif;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:88px;transition:all .35s}
+.step:hover{border-color:color-mix(in oklab,var(--a) 40%,transparent);color:#fff}
+.step .dot{width:22px;height:22px;border-radius:50%;border:2px solid #2a3557;display:grid;place-items:center;font-size:10px;color:var(--dim);transition:all .35s}
+.step.done{color:#d7e4ff;border-color:color-mix(in oklab,var(--a2) 30%,transparent)}
+.step.done .dot{background:var(--a2);border-color:var(--a2);color:#04060c}
+.step.active{color:#fff;background:color-mix(in oklab,var(--a) 16%,transparent);border-color:var(--a);box-shadow:0 0 0 4px color-mix(in oklab,var(--a) 14%,transparent),0 0 40px -8px var(--a)}
+.step.active .dot{border-color:var(--a);background:var(--a);color:#fff;animation:pulseA 1.6s infinite}
+@keyframes pulseA{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--a) 70%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.track{height:4px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:18px}
+.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a2),var(--a));box-shadow:0 0 16px var(--a);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+/* calendar */
+.cal{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));grid-template-rows:30px repeat(8,40px);gap:4px;font-size:11.5px}
+.cal .hd{color:var(--mu);text-align:center;align-self:center;font-weight:600}
+.cal .hr{color:var(--dim);font-family:'JetBrains Mono',monospace;font-size:10.5px}
+.ev{border-radius:9px;padding:6px 8px;font-size:11px;font-weight:500;color:#fff;overflow:hidden;border:1px solid rgba(255,255,255,.1);transition:transform .25s}
+.ev:hover{transform:scale(1.04);z-index:2}
+.e1{background:linear-gradient(140deg,color-mix(in oklab,var(--a) 55%,transparent),color-mix(in oklab,var(--a) 25%,transparent))}
+.e2{background:linear-gradient(140deg,color-mix(in oklab,var(--a2) 50%,transparent),color-mix(in oklab,var(--a2) 20%,transparent))}
+.e3{background:linear-gradient(140deg,rgba(167,139,250,.5),rgba(167,139,250,.2))}
+.e4{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px);color:var(--mu)}
+/* invoice */
+.inv td{padding:10px 0;border-bottom:1px solid var(--ln);font-size:13.5px}
+.inv td:last-child{text-align:right;font-family:'JetBrains Mono',monospace}
+.inv{width:100%;border-collapse:collapse}
+.range{width:100%;accent-color:var(--a);height:24px}
+.meter{height:10px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.meter i{display:block;height:100%;border-radius:9px;transition:width .4s}
+/* stock */
+.stock{display:grid;gap:14px}
+.sbar{height:8px;border-radius:9px;background:rgba(255,255,255,.07);position:relative;overflow:visible}
+.sbar i{display:block;height:100%;border-radius:9px}
+.sbar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fcd34d;border-radius:2px;box-shadow:0 0 8px #fcd34d}
+/* lab */
+.pipe{position:relative;height:6px;border-radius:9px;background:rgba(255,255,255,.06);margin:26px 0 6px;overflow:hidden}
+.pipe i{position:absolute;top:0;bottom:0;left:0;border-radius:9px;background:linear-gradient(90deg,var(--a2),var(--a));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.pipe b{position:absolute;top:-3px;width:60px;height:12px;border-radius:9px;background:radial-gradient(closest-side,#fff,transparent);animation:flow 2.2s linear infinite}
+@keyframes flow{from{left:-60px}to{left:100%}}
+.res{width:100%;border-collapse:collapse;font-size:13.5px}
+.res th{text-align:left;font-weight:500;color:var(--dim);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:0 0 10px}
+.res td{padding:11px 0;border-top:1px solid var(--ln)}
+.res td.v{font-family:'JetBrains Mono',monospace;color:#fff}
+/* ai */
+.aiwrap{position:relative;border-radius:30px;padding:64px;overflow:hidden}
+.aiwrap::after{content:"";position:absolute;inset:-2px;border-radius:30px;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 60%,var(--a2),var(--a),#c4b5fd,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ang 6s linear infinite;pointer-events:none}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes ang{to{--ang:360deg}}
+.net circle{animation:node 3s ease-in-out infinite}
+.net circle:nth-child(3n){animation-delay:-1s}.net circle:nth-child(3n+1){animation-delay:-2s}
+@keyframes node{50%{opacity:.35;r:3}}
+.net line{stroke-dasharray:4 6;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.feed{height:252px;overflow:hidden;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.ftrack{display:grid;gap:10px;animation:up 18s linear infinite}
+@keyframes up{to{transform:translateY(-50%)}}
+.fitem{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--ln);font-size:13px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{padding:26px;border-radius:22px}
+.card h3{margin:16px 0 8px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;color:#fff}
+.card p{margin:0;color:var(--mu);font-size:14.5px}
+.road{font-size:10.5px;font-family:'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px dashed rgba(196,181,253,.5);color:#ddd6fe;margin-left:8px;vertical-align:middle}
+/* chart */
+.chart{width:100%;height:auto;display:block}
+.chart .ln{transition:d .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px var(--a))}
+.chart .ar{transition:d .7s cubic-bezier(.2,.8,.2,1)}
+/* audit */
+.log{height:300px;overflow:hidden;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);font-family:'JetBrains Mono',monospace;font-size:12px}
+.ltrack{animation:up 26s linear infinite}
+.lrow{display:grid;grid-template-columns:76px 130px minmax(0,1fr);gap:12px;padding:9px 4px;border-bottom:1px dashed var(--ln);color:var(--mu)}
+.lrow b{font-weight:500;color:color-mix(in oklab,var(--a2) 70%,#fff)}
+/* timeline */
+.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative;margin-top:56px}
+.phases::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:linear-gradient(90deg,var(--a2),var(--a),#c4b5fd)}
+.ph{position:relative;padding-top:44px}
+.ph::before{content:"";position:absolute;top:8px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--a2);box-shadow:0 0 16px var(--a2)}
+.ph h4{margin:8px 0 6px;font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;font-weight:600}
+.ph p{margin:0;font-size:13px;color:var(--mu)}
+/* tiers */
+.tier{padding:30px;border-radius:24px;display:flex;flex-direction:column;gap:18px}
+.tier.hot{background:linear-gradient(170deg,color-mix(in oklab,var(--a) 20%,transparent),rgba(255,255,255,.02));border-color:color-mix(in oklab,var(--a) 50%,transparent);box-shadow:0 30px 90px -30px color-mix(in oklab,var(--a) 70%,transparent)}
+.price{font-family:'Space Grotesk',sans-serif;font-size:30px;color:#fff;font-weight:600}
+/* cta */
+.cta{border-radius:34px;padding:80px 64px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;background:conic-gradient(from 0deg,transparent,color-mix(in oklab,var(--a) 40%,transparent),transparent 30%,color-mix(in oklab,var(--a2) 35%,transparent),transparent 60%);animation:spin 14s linear infinite;filter:blur(50px);opacity:.6;pointer-events:none}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;margin:38px auto 0;max-width:900px;text-align:left;position:relative}
+.form label{display:grid;gap:6px;font-size:12px;color:var(--mu)}
+.form input,.form select{min-height:48px;border-radius:14px;border:1px solid var(--ln);background:rgba(0,0,0,.35);color:#fff;padding:0 14px;font:15px Inter,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.form input:focus,.form select:focus{border-color:var(--a);box-shadow:0 0 0 4px color-mix(in oklab,var(--a) 22%,transparent)}
+.foot{border-top:1px solid var(--ln);padding:56px 0 40px;margin-top:120px}
+.fgrid{display:grid;grid-template-columns:1.6fr repeat(3,minmax(0,1fr));gap:30px}
+.fgrid h5{margin:0 0 14px;font-size:13px;color:#fff;font-weight:600}
+.fgrid a{display:block;color:var(--mu);font-size:14px;padding:4px 0}
+.fgrid a:hover{color:#fff}
+.btn:focus-visible,.tab:focus-visible,.step:focus-visible,a:focus-visible,.burger:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* motion off */
+.still *,.still *::before,.still *::after{animation:none !important;transition:none !important}
+@media (prefers-reduced-motion: reduce){.site *,.site *::before,.site *::after{animation:none !important;transition:none !important}}
+/* responsive */
+@media (max-width:1080px){
+.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split,.split.flip{grid-template-columns:minmax(0,1fr);gap:48px}
+.split.flip .txt{order:-1}
+.phases{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}
+.phases::before{display:none}
+.form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:920px){
+.navlinks,.navcta{display:none}
+.burger{display:grid}
+.mmenu{display:grid;gap:4px;padding:10px 0 18px}
+.mmenu a{padding:12px 6px;color:var(--tx);font-size:16px;border-bottom:1px solid var(--ln)}
+.heroGrid{grid-template-columns:minmax(0,1fr)}
+.stage{height:520px;margin-top:10px}
+.hero{min-height:0}
+.dside{display:none}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.drow{grid-template-columns:minmax(0,1fr)}
+.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aiwrap{padding:40px 28px}
+.phone{right:-6px}
+.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+.wrap{padding:0 18px}
+.sec{padding:90px 0}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--ln)}
+.stage{height:440px}
+.r3{width:400px;height:400px;margin:-200px 0 0 -200px}
+.r2{width:320px;height:320px;margin:-160px 0 0 -160px}
+.r1{width:220px;height:220px;margin:-110px 0 0 -110px}
+.float{min-width:0;padding:11px 12px}
+.fc1{left:0;top:2%}.fc2{right:0;top:16%}.fc3{left:0;bottom:6%}.fc4{display:none}
+.mgrid,.g3,.g2{grid-template-columns:minmax(0,1fr)}
+.steps,.steps.six{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phases{grid-template-columns:minmax(0,1fr)}
+.phone{position:relative;right:auto;bottom:auto;margin:24px auto 0;transform:none}
+.form{grid-template-columns:minmax(0,1fr)}
+.cta{padding:56px 22px}
+.cal{grid-template-columns:34px repeat(5,minmax(0,1fr));font-size:10px}
+.ev{padding:4px 5px;font-size:9.5px}
+.lrow{grid-template-columns:64px minmax(0,1fr)}.lrow span:nth-child(2){display:none}
+.mock{padding:16px}
+.dmain{padding:16px}
+.fgrid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</helmet>
+<div class="site {{motionCls}}" style="--a: {{accent}}; --a2: {{accent2}}">
+<div class="prog" aria-hidden="true"></div>
+<div class="gridbg" aria-hidden="true"></div>
+<div class="blob" aria-hidden="true" style="width: 620px; height: 620px; left: -180px; top: -120px; background: var(--a)"></div>
+<div class="blob" aria-hidden="true" style="width: 520px; height: 520px; right: -160px; top: 240px; background: var(--a2); animation-delay: -6s"></div>
+<div class="blob" aria-hidden="true" style="width: 600px; height: 600px; left: 30%; top: 3200px; background: #7c3aed; opacity: .28; animation-delay: -10s"></div>
+<div class="blob" aria-hidden="true" style="width: 560px; height: 560px; right: -120px; top: 5600px; background: var(--a); opacity: .3"></div>
+<div class="blob" aria-hidden="true" style="width: 560px; height: 560px; left: -160px; top: 8000px; background: var(--a2); opacity: .3; animation-delay: -4s"></div>
+
+<!-- NAV -->
+<header class="nav">
+<div class="wrap">
+<div class="navin">
+<a class="logo" href="#top" aria-label="Chikitsa ERP home"><span class="logomark" aria-hidden="true"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"></path></svg></span></span>Chikitsa<span style="color: var(--mu); font-weight: 500">ERP</span></a>
+<nav class="navlinks" aria-label="Primary">
+<a href="#platform">Platform</a>
+<a href="#dashboards">Live demo</a>
+<a href="#ai">Intelligence</a>
+<a href="#patients">Clinical</a>
+<a href="#billing">Finance</a>
+<a href="#security">Security</a>
+</nav>
+<a class="navcta" href="#demo" style="color: var(--mu); font-size: 14px">Sign in</a>
+<a class="btn btnP navcta" href="#demo" style="min-height: 42px; padding: 0 18px; font-size: 14px">Book a demo</a>
+<button class="burger" type="button" aria-label="Open menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{burgerPath}}"></path></svg></button>
+</div>
+<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}">
+<nav class="mmenu" aria-label="Mobile">
+<a href="#platform" onClick="{{closeMenu}}">Platform</a>
+<a href="#dashboards" onClick="{{closeMenu}}">Live demo</a>
+<a href="#ai" onClick="{{closeMenu}}">Intelligence</a>
+<a href="#patients" onClick="{{closeMenu}}">Clinical</a>
+<a href="#billing" onClick="{{closeMenu}}">Finance</a>
+<a href="#security" onClick="{{closeMenu}}">Security</a>
+<a class="btn btnP" href="#demo" onClick="{{closeMenu}}" style="margin-top: 12px; color: #04060c">Book a demo</a>
+</nav>
+</sc-if>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" onMouseMove="{{heroMove}}" onMouseLeave="{{heroLeave}}">
+<div class="floor" aria-hidden="true"></div>
+<div class="wrap">
+<div class="heroGrid">
+<div class="rv">
+<span class="pill"><b>V2.0</b>Enterprise-grade · multi-hospital ready</span>
+<h1 class="h1">The operating system for the <span class="grad">next-gen hospital.</span></h1>
+<p class="heroP">Chikitsa ERP unifies patients, doctors, appointments, labs, pharmacy and billing in one secure, real-time platform — from a single clinic to a multi-hospital network.</p>
+<div class="row" style="flex-wrap: wrap; gap: 14px">
+<a class="btn btnP" href="#demo">Book a live demo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="btn btnG" href="#dashboards"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg> Explore the dashboards</a>
+</div>
+<div class="stats">
+<div class="stat"><strong>19</strong><span>Integrated modules</span></div>
+<div class="stat"><strong>8</strong><span>Role-based portals</span></div>
+<div class="stat"><strong>AES-256</strong><span>Encryption at rest</span></div>
+<div class="stat"><strong>100%</strong><span>PHI access audited</span></div>
+</div>
+</div>
+
+<div class="stage" aria-hidden="true">
+<div class="coreScroll" style="position: absolute; inset: 0">
+<div class="scene">
+<div class="ring r3"><i></i></div>
+<div class="ring r2"><i></i></div>
+<div class="ring r1"><i></i></div>
+<div class="orb"></div>
+
+<div class="float glass fc1">
+<div class="row between"><span class="lbl">Vitals · Bed 12</span><span class="live">Live</span></div>
+<svg class="ecg" width="200" height="46" viewBox="0 0 200 46" fill="none" style="display: block; margin-top: 6px"><path d="M0 26h40l8-14 8 28 8-34 8 20h30l6-8 6 8h86" stroke="var(--a2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div class="row" style="gap: 16px; margin-top: 4px"><span class="mono" style="font-size: 13px; color: #fff">HR 78</span><span class="mono" style="font-size: 13px; color: #fff">SpO₂ 98%</span><span class="mono" style="font-size: 13px; color: #fcd34d">BP 142/91</span></div>
+</div>
+
+<div class="float glass fc2">
+<span class="lbl">Doctor queue</span>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; color: #fff; line-height: 1.1; margin-top: 4px">7 <span style="font-size: 14px; color: var(--mu); font-weight: 400">waiting</span></div>
+<div class="row" style="gap: 4px; margin-top: 8px"><i style="height: 6px; flex: 3; border-radius: 9px; background: var(--a)"></i><i style="height: 6px; flex: 2; border-radius: 9px; background: var(--a2)"></i><i style="height: 6px; flex: 1; border-radius: 9px; background: #c4b5fd"></i></div>
+</div>
+
+<div class="float glass fc3">
+<div class="row"><span class="ico" style="width: 34px; height: 34px; border-radius: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"></path></svg></span>
+<div><div style="font-size: 13px; color: #fff; font-weight: 600">CBC result verified</div><div class="small">Released to Dr. Mehta · 2 flags</div></div></div>
+</div>
+
+<div class="float glass fc4">
+<span class="lbl">Revenue today</span>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; color: #fff; margin-top: 4px">$48,210</div>
+<svg width="170" height="34" viewBox="0 0 170 34" fill="none"><path d="M0 28 L20 24 L40 26 L60 16 L80 19 L100 10 L120 13 L140 5 L170 8" stroke="#86efac" stroke-width="2" stroke-linecap="round"></path></svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq" aria-label="Built on">
+<div class="mtrack">
+<sc-for list="{{stackLoop}}" as="s" hint-placeholder-count="8"><span>{{s}}</span></sc-for>
+</div>
+</div>
+
+<!-- PLATFORM / MODULES -->
+<section class="sec" id="platform">
+<div class="wrap">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-end">
+<div>
+<span class="eyebrow">The platform</span>
+<h2 class="h2">Nineteen modules.<br>One living system.</h2>
+<p class="lead">Every department runs on the same real-time core — so a check-in at the front desk, a lab release and an invoice all update the same patient record, instantly.</p>
+</div>
+<div class="tabs" role="group" aria-label="Filter modules">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><button type="button" class="tab {{c.cls}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+<div class="mgrid">
+<sc-for list="{{mods}}" as="m" hint-placeholder-count="8">
+<article class="glass mcard spot" onMouseMove="{{m.spot}}" onMouseLeave="{{m.unspot}}" style="animation-delay: {{m.delay}}">
+<div class="row between"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></span><span class="mnum">{{m.num}}</span></div>
+<h3>{{m.name}}</h3>
+<p>{{m.desc}}</p>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- LIVE DASHBOARDS -->
+<section class="sec" id="dashboards" style="padding-top: 40px">
+<div class="wrap">
+<div class="rv" style="text-align: center; display: flex; flex-direction: column; align-items: center">
+<span class="eyebrow">Interactive preview</span>
+<h2 class="h2">A cockpit for every role.</h2>
+<p class="lead">Eight portals, each showing exactly what that person needs — and nothing they shouldn't. Pick a role to see its dashboard.</p>
+</div>
+<div class="tabs rv" role="group" aria-label="Choose a role" style="justify-content: center; margin-top: 34px">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="8"><button type="button" class="tab {{r.cls}}" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}">{{r.name}}</button></sc-for>
+</div>
+
+<div class="glass dash rvz">
+<div class="dbar">
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"></path></svg><span class="mono">app.chikitsaerp.com/{{cur.slug}}</span></div>
+<span class="small" style="margin-left: auto">Sample data</span>
+</div>
+<div class="dbody">
+<div class="dside">
+<div class="lbl" style="padding: 4px 12px 10px">{{cur.name}}</div>
+<sc-for list="{{cur.navs}}" as="n" hint-placeholder-count="5"><div class="{{n.cls}}">{{n.label}}</div></sc-for>
+</div>
+<div class="dmain">
+<div class="row between" style="flex-wrap: wrap; gap: 12px">
+<div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #fff; font-weight: 600">{{cur.greet}}</div>
+<div class="small">Scope: {{cur.scope}}</div>
+</div>
+<span class="btn btnP" style="min-height: 40px; font-size: 13.5px; cursor: default">{{cur.action}}</span>
+</div>
+<div class="kpis">
+<sc-for list="{{cur.kpis}}" as="k" hint-placeholder-count="4">
+<div class="kpi" style="animation-delay: {{k.d}}"><span class="lbl">{{k.l}}</span><strong>{{k.v}}</strong><span class="delta">{{k.n}}</span></div>
+</sc-for>
+</div>
+<div class="drow">
+<div class="panel">
+<div class="ptitle"><span>{{cur.barTitle}}</span><span class="small">This week</span></div>
+<div class="bars">
+<sc-for list="{{curBars}}" as="b" hint-placeholder-count="7"><div class="bar"><i style="height: {{b.h}}"></i><span>{{b.l}}</span></div></sc-for>
+</div>
+</div>
+<div class="panel">
+<div class="ptitle"><span>{{cur.listTitle}}</span><span class="live">Live</span></div>
+<sc-for list="{{cur.items}}" as="it" hint-placeholder-count="4">
+<div class="li" style="animation-delay: {{it.d}}"><span class="av">{{it.i}}</span><div style="flex: 1; min-width: 0"><div style="color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.t}}</div><div class="small">{{it.s}}</div></div><span class="tag t-{{it.tone}}">{{it.tag}}</span></div>
+</sc-for>
+</div>
+</div>
+<div class="perm">
+<sc-for list="{{cur.can}}" as="p" hint-placeholder-count="3"><span class="chip yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{p}}</span></sc-for>
+<sc-for list="{{cur.cannot}}" as="p" hint-placeholder-count="2"><span class="chip no"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>{{p}}</span></sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AI -->
+<section class="sec" id="ai">
+<div class="wrap">
+<div class="glass aiwrap rvz">
+<div class="split">
+<div>
+<span class="eyebrow">Clinical intelligence</span>
+<h2 class="h2">Care that <span class="grad">sees ahead.</span></h2>
+<p class="lead">Chikitsa ERP watches every vital, result and schedule in real time — surfacing what needs attention before anyone has to go looking for it.</p>
+<div class="g2" style="margin-top: 34px">
+<div class="glass card spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="padding: 20px"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg></span><h3 style="font-size: 16px">Abnormal vital alerts</h3><p style="font-size: 13.5px">BP, SpO₂, glucose and pain scores checked against thresholds the moment they're recorded.</p></div>
+<div class="glass card spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="padding: 20px"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3"></path></svg></span><h3 style="font-size: 16px">Lab result flagging</h3><p style="font-size: 13.5px">Out-of-range values flagged against reference ranges and pushed to the ordering doctor.</p></div>
+<div class="glass card spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="padding: 20px"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"></path></svg></span><h3 style="font-size: 16px">Automated slot generation</h3><p style="font-size: 13.5px">Bookable slots built from each doctor's schedule, leave and consultation length.</p></div>
+<div class="glass card spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="padding: 20px"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 10l7 7"></path></svg></span><h3 style="font-size: 16px">Drug-interaction checks<span class="road">Roadmap</span></h3><p style="font-size: 13.5px">Warnings inside the prescription builder as medicines are added.</p></div>
+</div>
+</div>
+<div style="position: relative">
+<svg class="net" viewBox="0 0 400 220" width="100%" role="img" aria-label="Network of connected data sources feeding alerts" style="display: block; margin-bottom: 18px">
+<g stroke="color-mix(in oklab, var(--a) 60%, transparent)" stroke-width="1">
+<line x1="40" y1="40" x2="160" y2="70"></line><line x1="40" y1="110" x2="160" y2="70"></line><line x1="40" y1="110" x2="160" y2="150"></line><line x1="40" y1="180" x2="160" y2="150"></line><line x1="40" y1="40" x2="160" y2="150"></line><line x1="40" y1="180" x2="160" y2="70"></line>
+<line x1="160" y1="70" x2="270" y2="110"></line><line x1="160" y1="150" x2="270" y2="110"></line><line x1="160" y1="70" x2="270" y2="40"></line><line x1="160" y1="150" x2="270" y2="180"></line>
+<line x1="270" y1="40" x2="360" y2="110"></line><line x1="270" y1="110" x2="360" y2="110"></line><line x1="270" y1="180" x2="360" y2="110"></line>
+</g>
+<g fill="var(--a2)">
+<circle cx="40" cy="40" r="5"></circle><circle cx="40" cy="110" r="5"></circle><circle cx="40" cy="180" r="5"></circle>
+<circle cx="160" cy="70" r="6"></circle><circle cx="160" cy="150" r="6"></circle>
+<circle cx="270" cy="40" r="5"></circle><circle cx="270" cy="110" r="6"></circle><circle cx="270" cy="180" r="5"></circle>
+</g>
+<circle cx="360" cy="110" r="14" fill="var(--a)" style="filter: drop-shadow(0 0 12px var(--a))"></circle>
+<g font-family="JetBrains Mono, monospace" font-size="9" fill="#9aabcb"><text x="4" y="28">VITALS</text><text x="4" y="98">LABS</text><text x="4" y="205">SCHEDULE</text><text x="330" y="146">ALERT</text></g>
+</svg>
+<div class="feed">
+<div class="ftrack">
+<sc-for list="{{feedLoop}}" as="f" hint-placeholder-count="6">
+<div class="fitem"><span class="tag t-{{f.tone}}">{{f.tag}}</span><span style="color: #fff; flex: 1">{{f.t}}</span><span class="small mono">{{f.time}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PATIENTS -->
+<section class="sec" id="patients">
+<div class="wrap">
+<div class="split">
+<div class="txt rvl">
+<span class="eyebrow">Patient management</span>
+<h2 class="h2">One record.<br>A whole lifetime of care.</h2>
+<p class="lead">Register once with a unique MRN and every visit, vital, prescription, result and invoice lands on a single, encrypted timeline.</p>
+<ul class="flist">
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Instant search</b> by name, MRN, phone or email.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Complete profile</b> — demographics, emergency contacts, insurance and documents.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Never lost</b> — patient data is soft-deleted only, and every access is logged.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Patient portal</b> — self-registration, booking, results and online payment.</span></li>
+</ul>
+</div>
+<div class="rvr" style="position: relative; padding-bottom: 40px">
+<div class="glass mock spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}">
+<div class="row" style="gap: 16px">
+<div style="width: 62px; height: 62px; border-radius: 18px; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #04060c; background: linear-gradient(140deg, var(--a2), var(--a))">EM</div>
+<div style="flex: 1">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 21px; color: #fff; font-weight: 600">Elena Marsh</div>
+<div class="mono small">MRN-2026-004817 · 42 F · O+</div>
+</div>
+<span class="tag t-ok">Insured</span>
+</div>
+<div class="g3" style="margin-top: 20px; gap: 10px">
+<div class="field"><div class="lbl">Allergy</div><div style="color: #fca5a5; margin-top: 4px">Penicillin</div></div>
+<div class="field"><div class="lbl">BMI</div><div class="mono" style="margin-top: 4px">23.4</div></div>
+<div class="field"><div class="lbl">Last BP</div><div class="mono" style="margin-top: 4px">128/84</div></div>
+</div>
+<div class="lbl" style="margin: 22px 0 10px">Care timeline</div>
+<div class="tl">
+<div><b>Lab released</b> · Lipid panel, 1 flag · <span class="mono">Today 09:12</span></div>
+<div><b>Consultation</b> · Dr. Mehta, Cardiology · <span class="mono">Nov 18</span></div>
+<div><b>Prescription</b> · Atorvastatin 20 mg, 30 days · <span class="mono">Nov 18</span></div>
+<div><b>Invoice paid</b> · UPI · <span class="mono">Nov 18</span></div>
+</div>
+<div class="row" style="margin-top: 18px; gap: 8px; flex-wrap: wrap">
+<span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"></path></svg>Encrypted at rest</span>
+<span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Access audited</span>
+</div>
+</div>
+<div class="phone" aria-label="Patient portal on a phone">
+<div class="screen">
+<div class="notch"></div>
+<div class="small">Good morning,</div>
+<div style="font-family: 'Space Grotesk', sans-serif; color: #fff; font-size: 18px; font-weight: 600; margin-top: -8px">Elena</div>
+<div style="padding: 12px; border-radius: 16px; background: linear-gradient(140deg, color-mix(in oklab, var(--a) 45%, transparent), color-mix(in oklab, var(--a2) 20%, transparent))">
+<div class="lbl" style="color: #dbeafe">Next visit</div>
+<div style="color: #fff; font-weight: 600; font-size: 14px; margin-top: 2px">Tue · 10:30</div>
+<div style="font-size: 12px; color: #dbeafe">Dr. Mehta · Room 4B</div>
+</div>
+<div class="row between field" style="padding: 10px 12px"><span style="font-size: 12px">Lab results</span><span class="tag t-info">1 new</span></div>
+<div class="row between field" style="padding: 10px 12px"><span style="font-size: 12px">Outstanding</span><span class="mono" style="font-size: 12px">$120.00</span></div>
+<div style="text-align: center; padding: 11px; border-radius: 12px; font-weight: 600; font-size: 13px; color: #04060c; background: linear-gradient(120deg, var(--a2), var(--a))">Quick book</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DOCTORS -->
+<section class="sec" id="doctors">
+<div class="wrap">
+<div class="split flip">
+<div class="rvl">
+<div class="glass mock spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 16px">
+<div>
+<div class="lbl" style="margin-bottom: 10px">Today's queue</div>
+<div style="display: grid; gap: 8px">
+<div class="field" style="border-color: var(--a); background: color-mix(in oklab, var(--a) 14%, transparent)"><div style="color: #fff; font-size: 13px; font-weight: 600">Tomás Rivera</div><div class="small">10:00 · In progress</div></div>
+<div class="field"><div style="font-size: 13px">Grace Okafor</div><div class="small">10:15 · Checked in</div></div>
+<div class="field"><div style="font-size: 13px">Ming Li</div><div class="small">10:30 · Confirmed</div></div>
+<div class="field"><div style="font-size: 13px">Sara Novak</div><div class="small">10:45 · Telemedicine</div></div>
+</div>
+</div>
+<div>
+<div class="row between" style="margin-bottom: 10px"><span class="lbl">Consultation · MR draft</span><span class="tag t-warn">Unsigned</span></div>
+<div style="display: grid; gap: 8px">
+<div class="field"><div class="lbl">Chief complaint</div><div style="margin-top: 4px">Sore throat, low-grade fever for 3 days</div></div>
+<div class="field"><div class="lbl">Assessment &amp; plan</div><div style="margin-top: 4px">Viral pharyngitis likely. Fluids, rest, symptomatic care; review in 5 days.</div></div>
+<div class="field row" style="gap: 10px"><span class="tag t-info mono">J06.9</span><span style="font-size: 12.5px">Acute upper respiratory infection</span></div>
+</div>
+<div class="row" style="gap: 8px; margin-top: 12px; flex-wrap: wrap">
+<span class="chip">+ Prescription</span><span class="chip">+ Lab order</span><span class="chip yes">Complete visit</span>
+</div>
+</div>
+</div>
+</div>
+<div class="txt rvr">
+<span class="eyebrow">Doctor portal</span>
+<h2 class="h2">Less clicking.<br>More doctoring.</h2>
+<p class="lead">Queue, chart, prescribe and order from one consultation view. Records are versioned, never overwritten — every amendment keeps its history.</p>
+<ul class="flist">
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Structured EHR</b> — complaint, HPI, history, examination, assessment and ICD-10 coding.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Your schedule, your rules</b> — availability, leave, fees and multiple specializations.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Assigned patients only</b> — scoped access with full audit on every view.</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- APPOINTMENTS -->
+<section class="sec" id="appointments">
+<div class="wrap">
+<div class="rv" style="max-width: 720px">
+<span class="eyebrow">Appointments &amp; queues</span>
+<h2 class="h2">From booking to <span class="grad">done</span>, in one flow.</h2>
+<p class="lead">Walk-in, phone, online or telemedicine — every appointment follows the same tracked lifecycle, with reminders 24 hours and 1 hour before. Tap a stage to follow it.</p>
+</div>
+<div class="g2 rvz" style="margin-top: 44px; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px">
+<div class="glass mock">
+<div class="row between"><span class="lbl">Appointment · APT-88213</span><span class="tag t-info">{{apptLabel}}</span></div>
+<div class="steps" role="group" aria-label="Appointment stages">
+<sc-for list="{{apptSteps}}" as="s" hint-placeholder-count="5"><button type="button" class="step {{s.cls}}" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}"><span class="dot">{{s.n}}</span>{{s.label}}</button></sc-for>
+</div>
+<div class="track"><i style="width: {{apptPct}}"></i></div>
+<div class="field" style="margin-top: 18px; min-height: 72px"><div class="lbl">What happens now</div><div style="margin-top: 6px; color: #fff">{{apptNote}}</div></div>
+<div class="row" style="gap: 10px; margin-top: 16px; flex-wrap: wrap">
+<button type="button" class="btn btnP" onClick="{{apptNext}}" style="min-height: 44px">Advance stage <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<span class="chip">↺ Rescheduled keeps history</span><span class="chip no">Cancelled needs a reason</span>
+</div>
+</div>
+<div class="glass mock">
+<div class="row between" style="margin-bottom: 14px"><span class="lbl">Dr. Mehta · Week view</span><span class="small">Slots auto-generated</span></div>
+<div class="cal">
+<span></span><span class="hd">Mon</span><span class="hd">Tue</span><span class="hd">Wed</span><span class="hd">Thu</span><span class="hd">Fri</span>
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="8"><span class="hr" style="grid-column: 1; grid-row: {{h.row}}">{{h.t}}</span></sc-for>
+<sc-for list="{{events}}" as="e" hint-placeholder-count="10"><div class="ev {{e.cls}}" style="grid-column: {{e.col}}; grid-row: {{e.row}} / span {{e.span}}">{{e.t}}</div></sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BILLING -->
+<section class="sec" id="billing">
+<div class="wrap">
+<div class="split">
+<div class="txt rvl">
+<span class="eyebrow">Billing &amp; insurance</span>
+<h2 class="h2">Revenue that<br>reconciles itself.</h2>
+<p class="lead">Invoices build themselves from the services delivered. Taxes, discounts, partial payments, refunds and insurance claims — all in one ledger.</p>
+<ul class="flist">
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Cash, card, UPI or bank transfer</b> with automatic receipts.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Claims tracked end-to-end</b> — submission, approval, appeals and patient responsibility.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Outstanding balances</b> followed up with automatic reminders.</span></li>
+</ul>
+</div>
+<div class="rvr">
+<div class="glass mock">
+<div class="row between"><div><div class="lbl">Invoice</div><div class="mono" style="color: #fff; font-size: 15px; margin-top: 2px">INV-2026-11-0472</div></div><span class="tag {{payTone}}">{{payStatus}}</span></div>
+<table class="inv" style="margin-top: 14px">
+<tbody>
+<tr><td>Consultation — Cardiology</td><td>$300.00</td></tr>
+<tr><td>Lipid panel + CBC</td><td>$180.00</td></tr>
+<tr><td>Echocardiogram</td><td>$720.00</td></tr>
+<tr><td style="color: var(--mu)">Discount (insurance network)</td><td style="color: #86efac">−$60.00</td></tr>
+<tr><td style="color: var(--mu)">Tax</td><td>$100.00</td></tr>
+<tr><td style="color: #fff; font-weight: 600; border-bottom: 0">Total</td><td style="color: #fff; font-weight: 600; border-bottom: 0">$1,240.00</td></tr>
+</tbody>
+</table>
+<div class="lbl" style="margin: 14px 0 10px">Payment method</div>
+<div class="tabs" role="group" aria-label="Payment method">
+<sc-for list="{{pays}}" as="p" hint-placeholder-count="4"><button type="button" class="tab {{p.cls}}" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="min-height: 40px; padding: 0 14px; font-size: 13px">{{p.label}}</button></sc-for>
+</div>
+<label for="paidRange" class="row between" style="margin-top: 20px; font-size: 13px; color: var(--mu)"><span>Amount paid now</span><span class="mono" style="color: #fff">{{paidFmt}}</span></label>
+<input id="paidRange" class="range" type="range" min="0" max="1240" step="10" value="{{paid}}" onChange="{{onPaid}}">
+<div class="meter" style="margin-top: 6px"><i style="width: {{paidPct}}; background: linear-gradient(90deg, var(--a2), var(--a))"></i></div>
+<div class="row between" style="margin-top: 10px"><span class="small">Outstanding balance</span><span class="mono" style="color: #fcd34d">{{dueFmt}}</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PHARMACY -->
+<section class="sec" id="pharmacy">
+<div class="wrap">
+<div class="rv" style="text-align: center; display: flex; flex-direction: column; align-items: center">
+<span class="eyebrow">Pharmacy &amp; inventory</span>
+<h2 class="h2">From prescription<br>to shelf, in sync.</h2>
+<p class="lead">Doctors prescribe with dosage, timing and duration. Stock is tracked by batch and expiry, with alerts long before anything runs out.</p>
+</div>
+<div class="g2" style="margin-top: 48px; gap: 20px">
+<div class="glass mock rvl">
+<div class="row between"><span class="lbl">Prescription builder</span><span class="small mono">RX-31007</span></div>
+<div class="field row" style="margin-top: 14px; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="color: var(--dim)">Search medication…</span></div>
+<div style="display: grid; gap: 10px; margin-top: 12px">
+<sc-for list="{{rx}}" as="m" hint-placeholder-count="3">
+<div class="field" style="display: grid; gap: 8px">
+<div class="row between"><span style="color: #fff; font-weight: 600">{{m.name}}</span><span class="mono small">{{m.dur}}</span></div>
+<div class="row" style="gap: 8px; flex-wrap: wrap"><span class="tag t-info mono">{{m.dose}}</span><span class="tag t-ok">{{m.timing}}</span><span class="small">{{m.note}}</span></div>
+</div>
+</sc-for>
+</div>
+<div class="row between" style="margin-top: 14px; flex-wrap: wrap; gap: 10px"><span class="small">Interaction warnings <span class="road">Roadmap</span></span><span class="chip yes">Generate PDF</span></div>
+</div>
+<div class="glass mock rvr">
+<div class="row between"><span class="lbl">Stock levels</span><span class="small">Yellow mark = reorder level</span></div>
+<div class="stock" style="margin-top: 18px">
+<sc-for list="{{stock}}" as="s" hint-placeholder-count="5">
+<div>
+<div class="row between" style="margin-bottom: 7px"><span style="font-size: 13.5px; color: #fff">{{s.name}}</span><span class="tag t-{{s.tone}}">{{s.tag}}</span></div>
+<div class="sbar"><i style="width: {{s.w}}; background: {{s.bg}}"></i><em style="left: {{s.re}}"></em></div>
+<div class="small mono" style="margin-top: 5px">{{s.meta}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LAB -->
+<section class="sec" id="lab">
+<div class="wrap">
+<div class="split flip">
+<div class="rvl">
+<div class="glass mock">
+<div class="row between"><span class="lbl">Lab order · LAB-55120 · CBC</span><span class="tag t-info">{{labLabel}}</span></div>
+<div class="pipe"><i style="width: {{labPct}}"></i><b></b></div>
+<div class="steps six" role="group" aria-label="Lab order stages">
+<sc-for list="{{labSteps}}" as="s" hint-placeholder-count="6"><button type="button" class="step {{s.cls}}" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="min-height: 76px; font-size: 11.5px"><span class="dot">{{s.n}}</span>{{s.label}}</button></sc-for>
+</div>
+<table class="res" style="margin-top: 22px">
+<thead><tr><th>Test</th><th>Result</th><th>Reference</th><th>Flag</th></tr></thead>
+<tbody>
+<tr><td>Hemoglobin</td><td class="v">11.2 g/dL</td><td class="small">13.0–17.0</td><td><span class="tag t-alert">Low</span></td></tr>
+<tr><td>WBC</td><td class="v">12.8 ×10³/µL</td><td class="small">4.0–11.0</td><td><span class="tag t-warn">High</span></td></tr>
+<tr><td>Platelets</td><td class="v">245 ×10³/µL</td><td class="small">150–400</td><td><span class="tag t-ok">Normal</span></td></tr>
+<tr><td>Glucose (fasting)</td><td class="v">96 mg/dL</td><td class="small">70–99</td><td><span class="tag t-ok">Normal</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="txt rvr">
+<span class="eyebrow">Laboratory</span>
+<h2 class="h2">Every sample,<br>tracked to release.</h2>
+<p class="lead">Ordered by the doctor, collected, processed, verified, released — each step owned by the right person, and nothing reaches a patient unverified. Tap a stage.</p>
+<ul class="flist">
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Master test catalog</b> with managed reference ranges.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Two-step verification</b> before results are released.</span></li>
+<li><span class="chk"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span><b>Branded PDF reports</b>, trending and instant notifications.</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="sec" id="analytics">
+<div class="wrap">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-end">
+<div>
+<span class="eyebrow">Reports &amp; analytics</span>
+<h2 class="h2">Your hospital,<br><span class="grad">in real time.</span></h2>
+<p class="lead">Clinical, financial, operational and inventory reporting with date filters and one-click PDF or Excel export.</p>
+</div>
+<div class="tabs" role="group" aria-label="Report type">
+<sc-for list="{{anTabs}}" as="t" hint-placeholder-count="4"><button type="button" class="tab {{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+</div>
+<div class="glass mock rvz" style="margin-top: 40px; padding: 28px">
+<div class="drow" style="grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px">
+<div>
+<div class="row between" style="flex-wrap: wrap; gap: 8px"><div><div class="lbl">{{an.metric}}</div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; color: #fff; font-weight: 600; letter-spacing: -.03em">{{an.big}}</div></div><span class="small">Sample data · last 12 months</span></div>
+<svg class="chart" viewBox="0 0 600 220" role="img" aria-label="{{an.metric}} trend over 12 months" style="margin-top: 14px">
+<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--a)" stop-opacity=".45"></stop><stop offset="1" stop-color="var(--a)" stop-opacity="0"></stop></linearGradient></defs>
+<g stroke="rgba(148,180,255,.1)"><line x1="0" y1="50" x2="600" y2="50"></line><line x1="0" y1="100" x2="600" y2="100"></line><line x1="0" y1="150" x2="600" y2="150"></line><line x1="0" y1="200" x2="600" y2="200"></line></g>
+<path class="ar" d="{{an.area}}" style="d: path('{{an.area}}')" fill="url(#ag)"></path>
+<path class="ln" d="{{an.line}}" style="d: path('{{an.line}}')" fill="none" stroke="var(--a2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<div class="row between small mono" style="margin-top: 6px"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
+</div>
+<div>
+<div class="lbl" style="margin-bottom: 12px">Included reports</div>
+<sc-for list="{{an.reports}}" as="r" hint-placeholder-count="4">
+<div class="li"><span class="av" style="background: color-mix(in oklab, var(--a) 22%, transparent)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><span style="flex: 1; color: #fff">{{r}}</span></div>
+</sc-for>
+<div class="row" style="gap: 8px; margin-top: 16px"><span class="chip">Export PDF</span><span class="chip">Export Excel</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECURITY -->
+<section class="sec" id="security">
+<div class="wrap">
+<div class="split">
+<div class="txt rvl">
+<span class="eyebrow">Security &amp; compliance</span>
+<h2 class="h2">Built for HIPAA-grade trust.</h2>
+<p class="lead">Clinical data is encrypted at rest, every access is recorded in an immutable log, and each role sees only its own slice of the hospital.</p>
+<div class="g2" style="margin-top: 32px; gap: 12px">
+<div class="glass card spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="padding: 18px"><div class="mono" style="color: var(--a2); font-size: 13px">AES-256</div><p style="margin-top: 6px; font-size: 13.5px">Sensitive fields encrypted at rest; HTTPS-only in production.</p></div>
+<div class="glass card spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="padding: 18px"><div class="mono" style="color: var(--a2); font-size: 13px">2FA · TOTP</div><p style="margin-top: 6px; font-size: 13.5px">Required for admin roles, with lockout after failed attempts.</p></div>
+<div class="glass card spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="padding: 18px"><div class="mono" style="color: var(--a2); font-size: 13px">RBAC</div><p style="margin-top: 6px; font-size: 13.5px">Policy checks per record, scoped to each hospital.</p></div>
+<div class="glass card spot" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}" style="padding: 18px"><div class="mono" style="color: var(--a2); font-size: 13px">Immutable logs</div><p style="margin-top: 6px; font-size: 13.5px">Before/after values, IP and timestamp; exportable for audits.</p></div>
+</div>
+</div>
+<div class="rvr">
+<div class="glass mock">
+<div class="row between" style="margin-bottom: 12px"><span class="lbl">Audit stream</span><span class="live">Recording</span></div>
+<div class="log">
+<div class="ltrack">
+<sc-for list="{{logLoop}}" as="l" hint-placeholder-count="8"><div class="lrow"><span>{{l.t}}</span><span><b>{{l.a}}</b></span><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{l.d}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ROLLOUT -->
+<section class="sec" id="rollout" style="padding-top: 60px">
+<div class="wrap">
+<div class="rv" style="max-width: 720px">
+<span class="eyebrow">Go-live in 16 weeks</span>
+<h2 class="h2">A rollout plan,<br>not a leap of faith.</h2>
+<p class="lead">Six phases take you from foundation to launch, each one shipping working modules your teams can use.</p>
+</div>
+<div class="phases">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="6"><div class="ph rv"><span class="mono small">{{p.w}}</span><h4>{{p.t}}</h4><p>{{p.d}}</p></div></sc-for>
+</div>
+</div>
+</section>
+
+<!-- TIERS -->
+<section class="sec" id="plans" style="padding-top: 60px">
+<div class="wrap">
+<div class="rv" style="text-align: center; display: flex; flex-direction: column; align-items: center">
+<span class="eyebrow">Scales with you</span>
+<h2 class="h2">From one clinic to a network.</h2>
+</div>
+<div class="g3" style="margin-top: 44px">
+<div class="glass tier spot rv" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}">
+<div class="lbl">Clinic</div><div class="price">[YOUR PRICE]</div><p class="small" style="margin: 0">For single-site practices getting off paper.</p>
+<ul class="flist" style="margin: 0"><li>Patients, appointments &amp; queue</li><li>EHR, vitals &amp; prescriptions</li><li>Billing &amp; patient portal</li></ul>
+<a class="btn btnG" href="#demo" style="margin-top: auto">Talk to us</a>
+</div>
+<div class="glass tier hot spot rv" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}">
+<div class="row between"><span class="lbl">Hospital</span><span class="tag t-info">Most complete</span></div><div class="price">[YOUR PRICE]</div><p class="small" style="margin: 0">Every module, every role, one hospital.</p>
+<ul class="flist" style="margin: 0"><li>All 19 modules &amp; 8 portals</li><li>Lab, pharmacy &amp; inventory</li><li>Insurance claims &amp; analytics</li></ul>
+<a class="btn btnP" href="#demo" style="margin-top: auto">Book a demo</a>
+</div>
+<div class="glass tier spot rv" onMouseMove="{{spot}}" onMouseLeave="{{unspot}}">
+<div class="lbl">Network</div><div class="price">[YOUR PRICE]</div><p class="small" style="margin: 0">Multi-hospital groups with central control.</p>
+<ul class="flist" style="margin: 0"><li>Super Admin across hospitals</li><li>Per-hospital branding &amp; settings</li><li>Network-wide audit &amp; reporting</li></ul>
+<a class="btn btnG" href="#demo" style="margin-top: auto">Contact sales</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="sec" id="demo" style="padding-top: 40px; padding-bottom: 0">
+<div class="wrap">
+<div class="glass cta rvz">
+<div style="position: relative">
+<span class="eyebrow">Book a demo</span>
+<h2 class="h2" style="font-size: clamp(36px, 5.4vw, 72px)">See your hospital<br><span class="grad">run on Chikitsa.</span></h2>
+<p class="lead" style="margin: 0 auto">A 30-minute walkthrough of the modules that matter to your team.</p>
+</div>
+<form class="form" onSubmit="{{noSubmit}}">
+<label for="fName">Full name<input id="fName" type="text" autocomplete="name" placeholder="Dr. Jane Cooper"></label>
+<label for="fEmail">Work email<input id="fEmail" type="email" autocomplete="email" placeholder="jane@hospital.org"></label>
+<label for="fSize">Organisation<select id="fSize"><option>Single clinic</option><option>One hospital</option><option>Hospital network</option></select></label>
+<label style="align-self: end"><span style="visibility: hidden">Send</span><button type="submit" class="btn btnP" style="min-height: 48px">Request demo</button></label>
+</form>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+<div class="wrap">
+<div class="fgrid">
+<div>
+<a class="logo" href="#top"><span class="logomark" aria-hidden="true"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 4v16M4 12h16"></path></svg></span></span>Chikitsa<span style="color: var(--mu); font-weight: 500">ERP</span></a>
+<p class="small" style="max-width: 300px; margin-top: 14px">The operating system for the modern hospital.</p>
+</div>
+<div><h5>Platform</h5><a href="#platform">Modules</a><a href="#dashboards">Dashboards</a><a href="#ai">Intelligence</a><a href="#analytics">Analytics</a></div>
+<div><h5>Clinical</h5><a href="#patients">Patients</a><a href="#doctors">Doctor portal</a><a href="#lab">Laboratory</a><a href="#pharmacy">Pharmacy</a></div>
+<div><h5>Company</h5><a href="#security">Security</a><a href="#rollout">Rollout</a><a href="#plans">Plans</a><a href="#demo">Contact</a></div>
+</div>
+<div class="row between small" style="margin-top: 48px; flex-wrap: wrap; gap: 12px"><span>© 2026 Chikitsa ERP</span><span class="mono">REST API v1 · Laravel 12 · React 18</span></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#3b82f6","options":["#3b82f6","#6366f1","#0ea5e9","#8b5cf6"],"section":"Theme"},"accent2":{"editor":"color","default":"#2dd4bf","options":["#2dd4bf","#22d3ee","#34d399","#f472b6"],"section":"Theme"},"motion":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":1440,"height":11800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menu: false, cat: "all", role: "doctor", appt: 2, lab: 3, pay: "upi", paid: 800, an: "financial" };
+  }
+  renderVals() {
+    const self = this;
+    const st = this.state;
+    const set = (o) => self.setState(o);
+    const spot = (e) => {
+      const el = e.currentTarget; const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width; const y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--x", (x * 100) + "%"); el.style.setProperty("--y", (y * 100) + "%");
+      el.style.setProperty("--rx", ((0.5 - y) * 6) + "deg"); el.style.setProperty("--ry", ((x - 0.5) * 8) + "deg");
+    };
+    const unspot = (e) => { const el = e.currentTarget; el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); };
+    const heroMove = (e) => {
+      const el = e.currentTarget; const r = el.getBoundingClientRect();
+      el.style.setProperty("--hx", (((e.clientX - r.left) / r.width) - 0.5).toFixed(3));
+      el.style.setProperty("--hy", (((e.clientY - r.top) / r.height) - 0.5).toFixed(3));
+    };
+    const heroLeave = (e) => { e.currentTarget.style.setProperty("--hx", "0"); e.currentTarget.style.setProperty("--hy", "0"); };
+    const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const P = {
+      building: "M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4",
+      shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",
+      user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+      steth: "M5 3v5a5 5 0 0 0 10 0V3M10 13v3a4 4 0 0 0 8 0v-3M18 9a2 2 0 1 0 0 .01",
+      users: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3",
+      cal: "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4",
+      door: "M14 4h5v16h-5M10 8l4 4-4 4M14 12H3",
+      file: "M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6",
+      act: "M3 12h4l3-8 4 16 3-8h4",
+      pen: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
+      pill: "M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM7 10l7 7",
+      flask: "M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10",
+      receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3",
+      brief: "M4 7h16v13H4zM9 7V4h6v3M4 12h16",
+      box: "M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10",
+      bell: "M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0",
+      list: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
+      chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+      sliders: "M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M14 4v4M8 10v4M16 16v4"
+    };
+    const allMods = [
+      ["Hospital Management", "platform", "Multi-hospital setup, departments, wards and per-hospital branding.", P.building],
+      ["User & Access", "platform", "Two-factor sign-in, roles, permissions and session tracking.", P.shield],
+      ["Patient Management", "clinical", "Unique MRNs, demographics, insurance, documents and history.", P.user],
+      ["Doctor Management", "clinical", "Qualifications, specializations, schedules, fees and leave.", P.steth],
+      ["Staff Management", "operations", "Nurses, front desk, accountants and lab techs, with shifts.", P.users],
+      ["Appointments", "operations", "Auto-generated slots, online booking, queues and telemedicine.", P.cal],
+      ["Visits & Consultation", "clinical", "Visits opened at check-in, summaries and follow-ups.", P.door],
+      ["Medical Records", "clinical", "Full EHR with ICD-10 coding and versioned amendments.", P.file],
+      ["Vitals", "clinical", "BP, pulse, SpO₂, glucose, BMI auto-calc and trend charts.", P.act],
+      ["Clinical Notes", "clinical", "Progress, nursing, procedure and discharge notes.", P.pen],
+      ["Prescriptions", "clinical", "Medication search, dosage, timing, refills and PDF.", P.pill],
+      ["Laboratory", "clinical", "Orders, sample tracking, verification and result PDFs.", P.flask],
+      ["Billing & Invoicing", "finance", "Taxes, discounts, partial payments, receipts and refunds.", P.receipt],
+      ["Insurance Claims", "finance", "Submission, status tracking, approvals and appeals.", P.brief],
+      ["Inventory", "operations", "Batch and expiry tracking with reorder and low-stock alerts.", P.box],
+      ["Notifications", "platform", "Email, SMS and in-app messages, queued and preference-aware.", P.bell],
+      ["Audit Logging", "platform", "An immutable trail of every view, change and export.", P.list],
+      ["Reports & Analytics", "finance", "Clinical, financial, operational and inventory reports.", P.chart],
+      ["Settings", "platform", "Slots, tax rates, templates, security policy and integrations.", P.sliders]
+    ];
+    const catDefs = [["all", "All"], ["clinical", "Clinical"], ["operations", "Operations"], ["finance", "Finance"], ["platform", "Platform"]];
+    const cats = catDefs.map(([id, label]) => ({ label, cls: st.cat === id ? "on" : "", pressed: String(st.cat === id), pick: () => set({ cat: id }) }));
+    const mods = allMods.map((m, i) => ({ name: m[0], cat: m[1], desc: m[2], icon: m[3], num: String(i + 1).padStart(2, "0") }))
+      .filter((m) => st.cat === "all" || m.cat === st.cat)
+      .map((m, i) => Object.assign(m, { delay: (i * 0.04).toFixed(2) + "s", spot, unspot }));
+
+    const R = [
+      { id: "super", name: "Super Admin", slug: "network", greet: "Network overview", scope: "All hospitals", action: "Add hospital",
+        navs: ["Network", "Hospitals", "Users", "Audit logs", "Settings"],
+        kpis: [["Hospitals", "12", "+1 this quarter"], ["Active users", "3,480", "+6.2%"], ["System uptime", "99.98%", "30 days"], ["Audit events", "18.2k", "today"]],
+        barTitle: "Revenue by hospital", bars: [72, 58, 90, 64, 46, 80, 68], barL: ["H1", "H2", "H3", "H4", "H5", "H6", "H7"],
+        listTitle: "Recent audit entries",
+        items: [["DM", "dr.mehta viewed MR-20931", "Cardiology · 09:41", "View", "info"], ["HA", "Role changed: Nurse → Senior Nurse", "St. Aurel · 09:30", "RBAC", "warn"], ["!", "3 failed sign-ins · 10.4.2.18", "Account locked · 09:12", "Blocked", "alert"], ["AC", "Q3 claims report exported", "Finance · 08:55", "Export", "ok"]],
+        can: ["Manage all hospitals", "System-wide audit", "Roles & permissions"], cannot: [] },
+      { id: "admin", name: "Hospital Admin", slug: "admin", greet: "St. Aurel General", scope: "Single hospital", action: "Add staff",
+        navs: ["Dashboard", "Staff", "Departments", "Settings", "Reports"],
+        kpis: [["Appointments", "214", "+12 vs avg"], ["Staff on shift", "86", "of 112"], ["Bed occupancy", "78%", "+3 pts"], ["Revenue today", "$48.2k", "+8.1%"]],
+        barTitle: "Department utilization", bars: [88, 74, 62, 95, 55, 70, 48], barL: ["Card", "Ortho", "Peds", "ER", "Derm", "Neuro", "ENT"],
+        listTitle: "Department stats",
+        items: [["ER", "Emergency", "31 waiting · 6 doctors", "High load", "alert"], ["CA", "Cardiology", "42 visits today", "On track", "ok"], ["PE", "Pediatrics", "2 doctors on leave", "Short", "warn"], ["OR", "Orthopedics", "18 visits · 3 surgeries", "On track", "ok"]],
+        can: ["Manage doctors & staff", "Slot configuration", "Hospital reports"], cannot: ["Edit medical records", "Process payments"] },
+      { id: "doctor", name: "Doctor", slug: "doctor", greet: "Good morning, Dr. Mehta", scope: "Assigned patients", action: "Start next consult",
+        navs: ["Dashboard", "Appointments", "Consultations", "Prescriptions", "Lab orders", "Schedule"],
+        kpis: [["In queue", "7", "next in 4 min"], ["Pending consults", "3", "2 follow-ups"], ["Labs to review", "5", "2 flagged"], ["Follow-ups due", "4", "this week"]],
+        barTitle: "Consultations", bars: [62, 78, 70, 84, 66, 40, 22], barL: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        listTitle: "Today's queue",
+        items: [["TR", "Tomás Rivera", "10:00 · Follow-up", "In progress", "info"], ["GO", "Grace Okafor", "10:15 · New patient", "Checked in", "ok"], ["ML", "Ming Li", "10:30 · Lab review", "Confirmed", "ok"], ["SN", "Sara Novak", "10:45 · Video", "Telemed", "warn"]],
+        can: ["Write prescriptions", "Order lab tests", "Edit medical records"], cannot: ["Other doctors' patients", "Inventory"] },
+      { id: "nurse", name: "Nurse", slug: "nurse", greet: "Ward 3 · Morning shift", scope: "Today's assigned patients", action: "Quick vitals entry",
+        navs: ["Dashboard", "Today's patients", "Vitals entry", "Nursing notes"],
+        kpis: [["Patients today", "18", "Ward 3"], ["Pending vitals", "6", "due by 11:00"], ["Notes today", "11", "+3 last hour"], ["Alerts", "2", "abnormal BP"]],
+        barTitle: "Vitals recorded", bars: [40, 66, 92, 70, 58, 36, 20], barL: ["7a", "9a", "11a", "1p", "3p", "5p", "7p"],
+        listTitle: "Pending vitals",
+        items: [["EM", "Elena Marsh · Bed 12", "Last BP 142/91", "Abnormal", "alert"], ["AS", "Aarav Shah · Bed 4", "Due 10:30", "Due", "warn"], ["KB", "Kofi Boateng · Bed 7", "Due 10:45", "Due", "warn"], ["LP", "Lucía Peña · Bed 9", "Recorded 09:50", "Done", "ok"]],
+        can: ["Record vitals", "Nursing notes", "Upload documents"], cannot: ["Write prescriptions", "Billing"] },
+      { id: "reception", name: "Reception", slug: "front-desk", greet: "Front desk", scope: "Front-desk operations", action: "Register patient",
+        navs: ["Dashboard", "Registration", "Booking", "Calendar", "Queue", "Check-in"],
+        kpis: [["Appointments", "96", "today"], ["Checked in", "41", "43%"], ["In queue", "12", "avg wait 14 min"], ["Walk-ins", "9", "+2 vs avg"]],
+        barTitle: "Check-ins by hour", bars: [30, 72, 88, 64, 50, 76, 34], barL: ["8a", "9a", "10a", "11a", "12p", "2p", "4p"],
+        listTitle: "Patient queue",
+        items: [["01", "Grace Okafor", "Dr. Mehta · Cardiology", "Next", "info"], ["02", "Ming Li", "Dr. Mehta · Cardiology", "Waiting", "warn"], ["03", "Owen Price", "Dr. Iyer · Orthopedics", "Waiting", "warn"], ["04", "Hana Sato", "Dr. Cole · Pediatrics", "Checked in", "ok"]],
+        can: ["Book & reschedule", "Check-in patients", "Basic invoices"], cannot: ["Medical records", "Process payments"] },
+      { id: "accountant", name: "Accountant", slug: "finance", greet: "Finance overview", scope: "Financial operations", action: "New invoice",
+        navs: ["Dashboard", "Invoices", "Payments", "Insurance claims", "Reports"],
+        kpis: [["Revenue MTD", "$1.28M", "+9.4%"], ["Pending invoices", "142", "$186k"], ["Collected today", "$38.9k", "61 payments"], ["Claims in review", "57", "12 near SLA"]],
+        barTitle: "Collections", bars: [55, 68, 61, 79, 92, 48, 30], barL: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        listTitle: "Insurance claims",
+        items: [["CL", "CLM-7781 · Northstar Health", "$2,140.00", "Approved", "ok"], ["CL", "CLM-7779 · Meridian Care", "$880.00", "In review", "warn"], ["CL", "CLM-7772 · Northstar Health", "$4,310.00", "Appealed", "info"], ["CL", "CLM-7768 · Atlas Mutual", "$615.00", "Rejected", "alert"]],
+        can: ["Process payments & refunds", "Insurance claims", "Financial reports"], cannot: ["Medical records", "Lab results"] },
+      { id: "lab", name: "Lab Tech", slug: "lab", greet: "Central laboratory", scope: "Laboratory operations", action: "Enter results",
+        navs: ["Dashboard", "Lab orders", "Sample collection", "Result entry", "Test catalog"],
+        kpis: [["To collect", "14", "4 urgent"], ["In progress", "22", "avg 38 min"], ["To verify", "9", "oldest 25 min"], ["Completed", "61", "today"]],
+        barTitle: "Daily workload", bars: [48, 70, 86, 78, 64, 42, 26], barL: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        listTitle: "Pending verification",
+        items: [["CB", "CBC · Elena Marsh", "2 values flagged", "Flagged", "alert"], ["LP", "Lipid panel · Aarav Shah", "Entered 09:40", "Verify", "warn"], ["TH", "Thyroid panel · Ming Li", "Entered 09:22", "Verify", "warn"], ["HB", "HbA1c · Owen Price", "Released 09:05", "Released", "ok"]],
+        can: ["Mark samples collected", "Enter results", "Test catalog"], cannot: ["Medical records", "Billing"] },
+      { id: "patient", name: "Patient", slug: "portal", greet: "Hi Elena", scope: "Own data only", action: "Quick book",
+        navs: ["Home", "Book appointment", "My appointments", "Records", "Prescriptions", "Lab results", "Bills"],
+        kpis: [["Next visit", "Tue 10:30", "Dr. Mehta"], ["Prescriptions", "2", "active"], ["Lab results", "1 new", "released today"], ["Outstanding", "$120", "due Dec 5"]],
+        barTitle: "Steps synced", bars: [60, 72, 54, 88, 70, 92, 66], barL: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        listTitle: "Recent activity",
+        items: [["LB", "Lipid panel released", "Today · 1 value flagged", "New", "info"], ["RX", "Atorvastatin 20 mg", "30 days · after dinner", "Active", "ok"], ["AP", "Cardiology follow-up", "Tue · 10:30", "Confirmed", "ok"], ["IN", "INV-0472", "$120.00 remaining", "Due", "warn"]],
+        can: ["Book appointments", "Download reports", "Pay online"], cannot: ["Other patients' data", "Edit records"] }
+    ];
+    const roles = R.map((r) => ({ name: r.name, cls: st.role === r.id ? "on" : "", pressed: String(st.role === r.id), pick: () => set({ role: r.id }) }));
+    const c = R.find((r) => r.id === st.role) || R[2];
+    const cur = {
+      name: c.name, slug: c.slug, greet: c.greet, scope: c.scope, action: c.action, barTitle: c.barTitle, listTitle: c.listTitle,
+      navs: c.navs.map((n, i) => ({ label: n, cls: i === 0 ? "first" : "" })),
+      kpis: c.kpis.map((k, i) => ({ l: k[0], v: k[1], n: k[2], d: (i * 0.06) + "s" })),
+      items: c.items.map((it, i) => ({ i: it[0], t: it[1], s: it[2], tag: it[3], tone: it[4], d: (0.1 + i * 0.06) + "s" })),
+      can: c.can, cannot: c.cannot
+    };
+    const curBars = c.bars.map((v, i) => ({ h: v + "%", l: c.barL[i] }));
+
+    const feed = [
+      ["Alert", "alert", "BP 168/102 · Bed 12 · Dr. Mehta notified", "09:41"],
+      ["Lab", "warn", "WBC 12.8 above range · LAB-55120", "09:38"],
+      ["Queue", "info", "Cardiology wait above 20 min · 2 slots opened", "09:30"],
+      ["Stock", "warn", "Amoxicillin 500 mg below reorder level", "09:22"],
+      ["Vitals", "ok", "SpO₂ back in range · Bed 4", "09:15"],
+      ["Expiry", "alert", "Insulin glargine batch B-2291 expires in 14 days", "09:02"],
+      ["Lab", "ok", "HbA1c verified and released", "08:55"]
+    ].map((f) => ({ tag: f[0], tone: f[1], t: f[2], time: f[3] }));
+
+    const apptDefs = [
+      ["Scheduled", "Slot reserved from the doctor's availability; confirmation sent by email and SMS."],
+      ["Confirmed", "Patient confirmed. Reminders go out 24 hours and 1 hour before the visit."],
+      ["Checked in", "Front desk checks the patient in, a visit opens and they join the live queue."],
+      ["In progress", "The doctor starts the consultation; nurse vitals are already on the chart."],
+      ["Completed", "Visit summary saved, follow-up booked and the invoice generated automatically."]
+    ];
+    const apptSteps = apptDefs.map((d, i) => ({ label: d[0], n: String(i + 1), cls: i < st.appt ? "done" : (i === st.appt ? "active" : ""), pressed: String(i === st.appt), pick: () => set({ appt: i }) }));
+    const labDefs = ["Ordered", "Sample collected", "Processing", "Completed", "Verified", "Released"];
+    const labSteps = labDefs.map((d, i) => ({ label: d, n: String(i + 1), cls: i < st.lab ? "done" : (i === st.lab ? "active" : ""), pressed: String(i === st.lab), pick: () => set({ lab: i }) }));
+
+    const hours = ["8:00", "9:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00"].map((t, i) => ({ t, row: String(i + 2) }));
+    const events = [
+      [2, 2, 1, "Rivera · Follow-up", "e1"], [2, 3, 2, "Okafor · New", "e2"], [2, 6, 1, "Lunch", "e4"],
+      [3, 2, 2, "Echo clinic", "e3"], [3, 5, 1, "Li · Labs", "e1"], [3, 7, 2, "Novak · Video", "e2"],
+      [4, 2, 8, "On leave", "e4"],
+      [5, 3, 1, "Price · Review", "e1"], [5, 4, 2, "Ward round", "e3"], [5, 8, 1, "Sato · New", "e2"],
+      [6, 2, 1, "Shah · Follow-up", "e1"], [6, 4, 1, "Peña · New", "e2"], [6, 6, 3, "Procedures", "e3"]
+    ].map((e) => ({ col: String(e[0]), row: String(e[1]), span: String(e[2]), t: e[3], cls: e[4] }));
+
+    const payDefs = [["cash", "Cash"], ["card", "Card"], ["upi", "UPI"], ["bank", "Bank transfer"]];
+    const pays = payDefs.map(([id, label]) => ({ label, cls: st.pay === id ? "on" : "", pressed: String(st.pay === id), pick: () => set({ pay: id }) }));
+    const total = 1240; const paid = Math.max(0, Math.min(total, st.paid));
+    const payStatus = paid === 0 ? "Unpaid" : (paid >= total ? "Paid in full" : "Partially paid");
+    const payTone = paid === 0 ? "t-alert" : (paid >= total ? "t-ok" : "t-warn");
+
+    const rx = [
+      { name: "Amoxicillin 500 mg", dose: "1-0-1", timing: "After meals", dur: "7 days", note: "Complete the course" },
+      { name: "Paracetamol 650 mg", dose: "1-1-1", timing: "After meals", dur: "3 days", note: "Only if fever" },
+      { name: "Pantoprazole 40 mg", dose: "1-0-0", timing: "Before breakfast", dur: "7 days", note: "" }
+    ];
+    const stock = [
+      ["Amoxicillin 500 mg", 18, 25, "Batch A-1120 · exp 2027-08", "Reorder", "warn"],
+      ["Paracetamol 650 mg", 76, 20, "Batch P-9041 · exp 2028-01", "Healthy", "ok"],
+      ["Insulin glargine", 42, 30, "Batch B-2291 · exp in 14 days", "Expiring", "alert"],
+      ["Surgical gloves (M)", 64, 35, "Supplier: MedLine Partners", "Healthy", "ok"],
+      ["Saline 0.9% 500 ml", 9, 20, "Batch S-3307 · exp 2027-03", "Low stock", "alert"]
+    ].map((s) => ({ name: s[0], w: s[1] + "%", re: s[2] + "%", meta: s[3] + " · " + s[1] + "% on hand", tag: s[4], tone: s[5], bg: s[5] === "ok" ? "linear-gradient(90deg, var(--a2), var(--a))" : (s[5] === "warn" ? "linear-gradient(90deg, #f59e0b, #fcd34d)" : "linear-gradient(90deg, #ef4444, #f87171)") }));
+
+    const series = {
+      financial: { label: "Financial", metric: "Monthly revenue", big: "$1.28M", v: [42, 48, 45, 53, 58, 55, 63, 67, 64, 72, 78, 84], reports: ["Daily / weekly / monthly revenue", "Payment method breakdown", "Outstanding receivables", "Refund summary"] },
+      clinical: { label: "Clinical", metric: "Patient visits", big: "4,872", v: [310, 335, 320, 360, 372, 390, 401, 385, 420, 438, 452, 470], reports: ["Patient visit summary", "Diagnosis distribution", "Doctor productivity", "Average consultation time"] },
+      operational: { label: "Operational", metric: "No-show rate", big: "5.9%", v: [9.8, 9.1, 8.7, 8.9, 8.2, 7.6, 7.9, 7.1, 6.8, 6.5, 6.2, 5.9], reports: ["Appointment statistics", "No-show rates", "Peak hours analysis", "Department utilization"] },
+      inventory: { label: "Inventory", metric: "Consumption index", big: "77", v: [62, 58, 66, 71, 64, 69, 75, 73, 70, 78, 81, 77], reports: ["Stock levels", "Expiring items", "Consumption trends", "Low-stock history"] }
+    };
+    const anTabs = Object.keys(series).map((k) => ({ label: series[k].label, cls: st.an === k ? "on" : "", pressed: String(st.an === k), pick: () => set({ an: k }) }));
+    const s = series[st.an] || series.financial;
+    const mn = Math.min.apply(null, s.v); const mx = Math.max.apply(null, s.v);
+    const pts = s.v.map((v, i) => [Math.round(i * (600 / 11)), Math.round(196 - ((v - mn) / ((mx - mn) || 1)) * 160)]);
+    const line = pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
+    const an = { metric: s.metric, big: s.big, reports: s.reports, line, area: line + " L600 220 L0 220 Z" };
+
+    const logs = [
+      ["09:41:07", "record.view", "dr.mehta → MedicalRecord #20931"],
+      ["09:40:52", "vital.create", "n.okoro → Vital #88120 (BP 168/102)"],
+      ["09:40:31", "invoice.update", "a.khan → Invoice #472 paid: 0 → 800.00"],
+      ["09:39:58", "auth.failed", "unknown@10.4.2.18 · attempt 3 · locked"],
+      ["09:39:12", "lab.release", "t.ward → LabOrder #55120"],
+      ["09:38:44", "role.update", "admin.aurel → user #311 Nurse → Senior Nurse"],
+      ["09:38:02", "export.create", "a.khan → claims_q3.xlsx"],
+      ["09:37:30", "auth.login", "dr.iyer · 2FA verified"],
+      ["09:36:49", "record.amend", "dr.mehta → MedicalRecord #20877 v2 → v3"]
+    ].map((l) => ({ t: l[0], a: l[1], d: l[2] }));
+
+    const phases = [
+      ["Weeks 1–2", "Foundation", "Setup, schema, 2FA authentication, roles and theming."],
+      ["Weeks 3–5", "Core modules", "Patients, doctors, staff, departments, booking and queues."],
+      ["Weeks 6–8", "Clinical", "Visits, vitals, encrypted records, prescriptions and notes."],
+      ["Weeks 9–11", "Lab & billing", "Lab workflow, result PDFs, invoices, payments and claims."],
+      ["Weeks 12–13", "Administration", "Inventory, alerts, reports, audit viewer and settings."],
+      ["Weeks 14–16", "Launch", "Role dashboards, patient portal, security audit and docs."]
+    ].map((p) => ({ w: p[0], t: p[1], d: p[2] }));
+
+    const stack = ["Laravel 12", "React 18", "Inertia.js", "MySQL 8", "Redis", "Meilisearch", "Tailwind CSS", "REST API v1", "Sanctum", "Horizon"];
+
+    return {
+      accent: this.props.accent ?? "#3b82f6",
+      accent2: this.props.accent2 ?? "#2dd4bf",
+      motionCls: (this.props.motion ?? true) ? "" : "still",
+      menu: st.menu, menuOpen: String(st.menu),
+      burgerPath: st.menu ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16",
+      toggleMenu: () => set({ menu: !st.menu }), closeMenu: () => set({ menu: false }),
+      heroMove, heroLeave, spot, unspot,
+      stackLoop: stack.concat(stack),
+      cats, mods, roles, cur, curBars,
+      feedLoop: feed.concat(feed),
+      apptSteps, apptLabel: apptDefs[st.appt][0], apptNote: apptDefs[st.appt][1], apptPct: ((st.appt + 1) / 5 * 100) + "%",
+      apptNext: () => set({ appt: (st.appt + 1) % 5 }),
+      hours, events,
+      labSteps, labLabel: labDefs[st.lab], labPct: ((st.lab + 1) / 6 * 100) + "%",
+      pays, paid, paidFmt: money(paid), dueFmt: money(total - paid), paidPct: (paid / total * 100) + "%", payStatus, payTone,
+      onPaid: (e) => set({ paid: Number(e.target.value) }),
+      rx, stock, anTabs, an,
+      logLoop: logs.concat(logs),
+      phases,
+      noSubmit: (e) => { e.preventDefault(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

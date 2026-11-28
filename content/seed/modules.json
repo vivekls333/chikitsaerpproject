@@ -1,0 +1,21 @@
+[
+  { "number": 1, "slug": "hospital-management", "title": "Hospital Management", "category": "platform", "icon": "Building2", "shortDescription": "Multi-hospital setup, departments, wards and per-hospital branding." },
+  { "number": 2, "slug": "user-access", "title": "User & Access", "category": "platform", "icon": "ShieldCheck", "shortDescription": "Two-factor sign-in, roles, permissions and session tracking." },
+  { "number": 3, "slug": "patient-management", "title": "Patient Management", "category": "clinical", "icon": "User", "shortDescription": "Unique MRNs, demographics, insurance, documents and history." },
+  { "number": 4, "slug": "doctor-management", "title": "Doctor Management", "category": "clinical", "icon": "Stethoscope", "shortDescription": "Qualifications, specializations, schedules, fees and leave." },
+  { "number": 5, "slug": "staff-management", "title": "Staff Management", "category": "operations", "icon": "Users", "shortDescription": "Nurses, front desk, accountants and lab techs, with shifts." },
+  { "number": 6, "slug": "appointments", "title": "Appointments", "category": "operations", "icon": "CalendarDays", "shortDescription": "Auto-generated slots, online booking, queues and telemedicine." },
+  { "number": 7, "slug": "visits-consultation", "title": "Visits & Consultation", "category": "clinical", "icon": "LogIn", "shortDescription": "Visits opened at check-in, summaries and follow-ups." },
+  { "number": 8, "slug": "medical-records", "title": "Medical Records", "category": "clinical", "icon": "FileText", "shortDescription": "Full EHR with ICD-10 coding and versioned amendments." },
+  { "number": 9, "slug": "vitals", "title": "Vitals", "category": "clinical", "icon": "Activity", "shortDescription": "BP, pulse, SpO₂, glucose, BMI auto-calc and trend charts." },
+  { "number": 10, "slug": "clinical-notes", "title": "Clinical Notes", "category": "clinical", "icon": "PenLine", "shortDescription": "Progress, nursing, procedure and discharge notes." },
+  { "number": 11, "slug": "prescriptions", "title": "Prescriptions", "category": "clinical", "icon": "Pill", "shortDescription": "Medication search, dosage, timing, refills and PDF." },
+  { "number": 12, "slug": "laboratory", "title": "Laboratory", "category": "clinical", "icon": "FlaskConical", "shortDescription": "Orders, sample tracking, verification and result PDFs." },
+  { "number": 13, "slug": "billing-invoicing", "title": "Billing & Invoicing", "category": "finance", "icon": "Receipt", "shortDescription": "Taxes, discounts, partial payments, receipts and refunds." },
+  { "number": 14, "slug": "insurance-claims", "title": "Insurance Claims", "category": "finance", "icon": "Briefcase", "shortDescription": "Submission, status tracking, approvals and appeals." },
+  { "number": 15, "slug": "inventory", "title": "Inventory", "category": "operations", "icon": "Package", "shortDescription": "Batch and expiry tracking with reorder and low-stock alerts." },
+  { "number": 16, "slug": "notifications", "title": "Notifications", "category": "platform", "icon": "Bell", "shortDescription": "Email, SMS and in-app messages, queued and preference-aware." },
+  { "number": 17, "slug": "audit-logging", "title": "Audit Logging", "category": "platform", "icon": "ListChecks", "shortDescription": "An immutable trail of every view, change and export." },
+  { "number": 18, "slug": "reports-analytics", "title": "Reports & Analytics", "category": "finance", "icon": "BarChart3", "shortDescription": "Clinical, financial, operational and inventory reports." },
+  { "number": 19, "slug": "settings", "title": "Settings", "category": "platform", "icon": "SlidersHorizontal", "shortDescription": "Slots, tax rates, templates, security policy and integrations." }
+]

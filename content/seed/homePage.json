@@ -1,0 +1,148 @@
+{
+  "hero": {
+    "badge": "V2.0",
+    "pill": "Enterprise-grade · multi-hospital ready",
+    "heading": "The operating system for the *next-gen hospital.*",
+    "lead": "Chikitsa ERP unifies patients, doctors, appointments, labs, pharmacy and billing in one secure, real-time platform — from a single clinic to a multi-hospital network.",
+    "primaryCta": { "label": "Book a live demo", "href": "/#demo" },
+    "secondaryCta": { "label": "Explore the dashboards", "href": "/#dashboards" },
+    "stats": [
+      { "value": "19", "label": "Integrated modules" },
+      { "value": "8", "label": "Role-based portals" },
+      { "value": "AES-256", "label": "Encryption at rest" },
+      { "value": "100%", "label": "PHI access audited" }
+    ]
+  },
+  "marquee": {
+    "label": "Built on",
+    "items": ["Laravel 12", "React 18", "Inertia.js", "MySQL 8", "Redis", "Meilisearch", "Tailwind CSS", "REST API v1", "Sanctum", "Horizon"]
+  },
+  "platform": {
+    "eyebrow": "The platform",
+    "heading": "Nineteen modules.\nOne living system.",
+    "lead": "Every department runs on the same real-time core — so a check-in at the front desk, a lab release and an invoice all update the same patient record, instantly.",
+    "categories": [
+      { "id": "all", "label": "All" },
+      { "id": "clinical", "label": "Clinical" },
+      { "id": "operations", "label": "Operations" },
+      { "id": "finance", "label": "Finance" },
+      { "id": "platform", "label": "Platform" }
+    ]
+  },
+  "dashboards": {
+    "eyebrow": "Interactive preview",
+    "heading": "A cockpit for every role.",
+    "lead": "Eight portals, each showing exactly what that person needs — and nothing they shouldn't. Pick a role to see its dashboard.",
+    "defaultRole": "doctor"
+  },
+  "ai": {
+    "eyebrow": "Clinical intelligence",
+    "heading": "Care that *sees ahead.*",
+    "lead": "Chikitsa ERP watches every vital, result and schedule in real time — surfacing what needs attention before anyone has to go looking for it.",
+    "features": [
+      { "icon": "Activity", "title": "Abnormal vital alerts", "body": "BP, SpO₂, glucose and pain scores checked against thresholds the moment they're recorded." },
+      { "icon": "FlaskConical", "title": "Lab result flagging", "body": "Out-of-range values flagged against reference ranges and pushed to the ordering doctor." },
+      { "icon": "CalendarDays", "title": "Automated slot generation", "body": "Bookable slots built from each doctor's schedule, leave and consultation length." },
+      { "icon": "Pill", "title": "Drug-interaction checks", "body": "Warnings inside the prescription builder as medicines are added.", "roadmap": true }
+    ]
+  },
+  "patients": {
+    "eyebrow": "Patient management",
+    "heading": "One record.\nA whole lifetime of care.",
+    "lead": "Register once with a unique MRN and every visit, vital, prescription, result and invoice lands on a single, encrypted timeline.",
+    "bullets": [
+      { "strong": "Instant search", "text": "by name, MRN, phone or email." },
+      { "strong": "Complete profile", "text": "— demographics, emergency contacts, insurance and documents." },
+      { "strong": "Never lost", "text": "— patient data is soft-deleted only, and every access is logged." },
+      { "strong": "Patient portal", "text": "— self-registration, booking, results and online payment." }
+    ]
+  },
+  "doctors": {
+    "eyebrow": "Doctor portal",
+    "heading": "Less clicking.\nMore doctoring.",
+    "lead": "Queue, chart, prescribe and order from one consultation view. Records are versioned, never overwritten — every amendment keeps its history.",
+    "bullets": [
+      { "strong": "Structured EHR", "text": "— complaint, HPI, history, examination, assessment and ICD-10 coding." },
+      { "strong": "Your schedule, your rules", "text": "— availability, leave, fees and multiple specializations." },
+      { "strong": "Assigned patients only", "text": "— scoped access with full audit on every view." }
+    ]
+  },
+  "appointments": {
+    "eyebrow": "Appointments & queues",
+    "heading": "From booking to *done*, in one flow.",
+    "lead": "Walk-in, phone, online or telemedicine — every appointment follows the same tracked lifecycle, with reminders 24 hours and 1 hour before. Tap a stage to follow it."
+  },
+  "billing": {
+    "eyebrow": "Billing & insurance",
+    "heading": "Revenue that\nreconciles itself.",
+    "lead": "Invoices build themselves from the services delivered. Taxes, discounts, partial payments, refunds and insurance claims — all in one ledger.",
+    "bullets": [
+      { "strong": "Cash, card, UPI or bank transfer", "text": "with automatic receipts." },
+      { "strong": "Claims tracked end-to-end", "text": "— submission, approval, appeals and patient responsibility." },
+      { "strong": "Outstanding balances", "text": "followed up with automatic reminders." }
+    ]
+  },
+  "pharmacy": {
+    "eyebrow": "Pharmacy & inventory",
+    "heading": "From prescription\nto shelf, in sync.",
+    "lead": "Doctors prescribe with dosage, timing and duration. Stock is tracked by batch and expiry, with alerts long before anything runs out."
+  },
+  "lab": {
+    "eyebrow": "Laboratory",
+    "heading": "Every sample,\ntracked to release.",
+    "lead": "Ordered by the doctor, collected, processed, verified, released — each step owned by the right person, and nothing reaches a patient unverified. Tap a stage.",
+    "bullets": [
+      { "strong": "Master test catalog", "text": "with managed reference ranges." },
+      { "strong": "Two-step verification", "text": "before results are released." },
+      { "strong": "Branded PDF reports", "text": ", trending and instant notifications." }
+    ]
+  },
+  "analytics": {
+    "eyebrow": "Reports & analytics",
+    "heading": "Your hospital,\n*in real time.*",
+    "lead": "Clinical, financial, operational and inventory reporting with date filters and one-click PDF or Excel export."
+  },
+  "security": {
+    "eyebrow": "Security & compliance",
+    "heading": "Built for HIPAA-grade trust.",
+    "lead": "Clinical data is encrypted at rest, every access is recorded in an immutable log, and each role sees only its own slice of the hospital.",
+    "cards": [
+      { "title": "AES-256", "body": "Sensitive fields encrypted at rest; HTTPS-only in production." },
+      { "title": "2FA · TOTP", "body": "Required for admin roles, with lockout after failed attempts." },
+      { "title": "RBAC", "body": "Policy checks per record, scoped to each hospital." },
+      { "title": "Immutable logs", "body": "Before/after values, IP and timestamp; exportable for audits." }
+    ]
+  },
+  "rollout": {
+    "eyebrow": "Go-live in 16 weeks",
+    "heading": "A rollout plan,\nnot a leap of faith.",
+    "lead": "Six phases take you from foundation to launch, each one shipping working modules your teams can use.",
+    "phases": [
+      { "weeks": "Weeks 1–2", "title": "Foundation", "body": "Setup, schema, 2FA authentication, roles and theming." },
+      { "weeks": "Weeks 3–5", "title": "Core modules", "body": "Patients, doctors, staff, departments, booking and queues." },
+      { "weeks": "Weeks 6–8", "title": "Clinical", "body": "Visits, vitals, encrypted records, prescriptions and notes." },
+      { "weeks": "Weeks 9–11", "title": "Lab & billing", "body": "Lab workflow, result PDFs, invoices, payments and claims." },
+      { "weeks": "Weeks 12–13", "title": "Administration", "body": "Inventory, alerts, reports, audit viewer and settings." },
+      { "weeks": "Weeks 14–16", "title": "Launch", "body": "Role dashboards, patient portal, security audit and docs." }
+    ]
+  },
+  "plans": {
+    "eyebrow": "Scales with you",
+    "heading": "From one clinic to a network.",
+    "emptyPriceLabel": "Talk to sales"
+  },
+  "demo": {
+    "eyebrow": "Book a demo",
+    "heading": "See your hospital\n*run on Chikitsa.*",
+    "lead": "A 30-minute walkthrough of the modules that matter to your team.",
+    "orgSizes": ["Single clinic", "One hospital", "Hospital network"],
+    "submitLabel": "Request demo",
+    "successHeading": "Thanks — we'll be in touch.",
+    "successBody": "Our team will email you to schedule your walkthrough."
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "heading": "Asked by hospitals like yours.",
+    "lead": "The short answers. Your demo covers the long ones."
+  }
+}

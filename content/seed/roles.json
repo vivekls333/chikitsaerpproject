@@ -1,0 +1,162 @@
+[
+  {
+    "order": 1, "name": "Super Admin", "slug": "network", "greeting": "Network overview", "scope": "All hospitals", "action": "Add hospital",
+    "navs": ["Network", "Hospitals", "Users", "Audit logs", "Settings"],
+    "kpis": [
+      { "label": "Hospitals", "value": "12", "note": "+1 this quarter" },
+      { "label": "Active users", "value": "3,480", "note": "+6.2%" },
+      { "label": "System uptime", "value": "99.98%", "note": "30 days" },
+      { "label": "Audit events", "value": "18.2k", "note": "today" }
+    ],
+    "chart": { "title": "Revenue by hospital", "labels": ["H1", "H2", "H3", "H4", "H5", "H6", "H7"], "values": [72, 58, 90, 64, 46, 80, 68] },
+    "listTitle": "Recent audit entries",
+    "items": [
+      { "initials": "DM", "title": "dr.mehta viewed MR-20931", "subtitle": "Cardiology · 09:41", "tag": "View", "tone": "info" },
+      { "initials": "HA", "title": "Role changed: Nurse → Senior Nurse", "subtitle": "St. Aurel · 09:30", "tag": "RBAC", "tone": "warn" },
+      { "initials": "!", "title": "3 failed sign-ins · 10.4.2.18", "subtitle": "Account locked · 09:12", "tag": "Blocked", "tone": "alert" },
+      { "initials": "AC", "title": "Q3 claims report exported", "subtitle": "Finance · 08:55", "tag": "Export", "tone": "ok" }
+    ],
+    "can": ["Manage all hospitals", "System-wide audit", "Roles & permissions"],
+    "cannot": []
+  },
+  {
+    "order": 2, "name": "Hospital Admin", "slug": "admin", "greeting": "St. Aurel General", "scope": "Single hospital", "action": "Add staff",
+    "navs": ["Dashboard", "Staff", "Departments", "Settings", "Reports"],
+    "kpis": [
+      { "label": "Appointments", "value": "214", "note": "+12 vs avg" },
+      { "label": "Staff on shift", "value": "86", "note": "of 112" },
+      { "label": "Bed occupancy", "value": "78%", "note": "+3 pts" },
+      { "label": "Revenue today", "value": "{money:48200|compact}", "note": "+8.1%" }
+    ],
+    "chart": { "title": "Department utilization", "labels": ["Card", "Ortho", "Peds", "ER", "Derm", "Neuro", "ENT"], "values": [88, 74, 62, 95, 55, 70, 48] },
+    "listTitle": "Department stats",
+    "items": [
+      { "initials": "ER", "title": "Emergency", "subtitle": "31 waiting · 6 doctors", "tag": "High load", "tone": "alert" },
+      { "initials": "CA", "title": "Cardiology", "subtitle": "42 visits today", "tag": "On track", "tone": "ok" },
+      { "initials": "PE", "title": "Pediatrics", "subtitle": "2 doctors on leave", "tag": "Short", "tone": "warn" },
+      { "initials": "OR", "title": "Orthopedics", "subtitle": "18 visits · 3 surgeries", "tag": "On track", "tone": "ok" }
+    ],
+    "can": ["Manage doctors & staff", "Slot configuration", "Hospital reports"],
+    "cannot": ["Edit medical records", "Process payments"]
+  },
+  {
+    "order": 3, "name": "Doctor", "slug": "doctor", "greeting": "Good morning, Dr. Mehta", "scope": "Assigned patients", "action": "Start next consult",
+    "navs": ["Dashboard", "Appointments", "Consultations", "Prescriptions", "Lab orders", "Schedule"],
+    "kpis": [
+      { "label": "In queue", "value": "7", "note": "next in 4 min" },
+      { "label": "Pending consults", "value": "3", "note": "2 follow-ups" },
+      { "label": "Labs to review", "value": "5", "note": "2 flagged" },
+      { "label": "Follow-ups due", "value": "4", "note": "this week" }
+    ],
+    "chart": { "title": "Consultations", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "values": [62, 78, 70, 84, 66, 40, 22] },
+    "listTitle": "Today's queue",
+    "items": [
+      { "initials": "TR", "title": "Tomás Rivera", "subtitle": "10:00 · Follow-up", "tag": "In progress", "tone": "info" },
+      { "initials": "GO", "title": "Grace Okafor", "subtitle": "10:15 · New patient", "tag": "Checked in", "tone": "ok" },
+      { "initials": "ML", "title": "Ming Li", "subtitle": "10:30 · Lab review", "tag": "Confirmed", "tone": "ok" },
+      { "initials": "SN", "title": "Sara Novak", "subtitle": "10:45 · Video", "tag": "Telemed", "tone": "warn" }
+    ],
+    "can": ["Write prescriptions", "Order lab tests", "Edit medical records"],
+    "cannot": ["Other doctors' patients", "Inventory"]
+  },
+  {
+    "order": 4, "name": "Nurse", "slug": "nurse", "greeting": "Ward 3 · Morning shift", "scope": "Today's assigned patients", "action": "Quick vitals entry",
+    "navs": ["Dashboard", "Today's patients", "Vitals entry", "Nursing notes"],
+    "kpis": [
+      { "label": "Patients today", "value": "18", "note": "Ward 3" },
+      { "label": "Pending vitals", "value": "6", "note": "due by 11:00" },
+      { "label": "Notes today", "value": "11", "note": "+3 last hour" },
+      { "label": "Alerts", "value": "2", "note": "abnormal BP" }
+    ],
+    "chart": { "title": "Vitals recorded", "labels": ["7a", "9a", "11a", "1p", "3p", "5p", "7p"], "values": [40, 66, 92, 70, 58, 36, 20] },
+    "listTitle": "Pending vitals",
+    "items": [
+      { "initials": "EM", "title": "Elena Marsh · Bed 12", "subtitle": "Last BP 142/91", "tag": "Abnormal", "tone": "alert" },
+      { "initials": "AS", "title": "Aarav Shah · Bed 4", "subtitle": "Due 10:30", "tag": "Due", "tone": "warn" },
+      { "initials": "KB", "title": "Kofi Boateng · Bed 7", "subtitle": "Due 10:45", "tag": "Due", "tone": "warn" },
+      { "initials": "LP", "title": "Lucía Peña · Bed 9", "subtitle": "Recorded 09:50", "tag": "Done", "tone": "ok" }
+    ],
+    "can": ["Record vitals", "Nursing notes", "Upload documents"],
+    "cannot": ["Write prescriptions", "Billing"]
+  },
+  {
+    "order": 5, "name": "Reception", "slug": "front-desk", "greeting": "Front desk", "scope": "Front-desk operations", "action": "Register patient",
+    "navs": ["Dashboard", "Registration", "Booking", "Calendar", "Queue", "Check-in"],
+    "kpis": [
+      { "label": "Appointments", "value": "96", "note": "today" },
+      { "label": "Checked in", "value": "41", "note": "43%" },
+      { "label": "In queue", "value": "12", "note": "avg wait 14 min" },
+      { "label": "Walk-ins", "value": "9", "note": "+2 vs avg" }
+    ],
+    "chart": { "title": "Check-ins by hour", "labels": ["8a", "9a", "10a", "11a", "12p", "2p", "4p"], "values": [30, 72, 88, 64, 50, 76, 34] },
+    "listTitle": "Patient queue",
+    "items": [
+      { "initials": "01", "title": "Grace Okafor", "subtitle": "Dr. Mehta · Cardiology", "tag": "Next", "tone": "info" },
+      { "initials": "02", "title": "Ming Li", "subtitle": "Dr. Mehta · Cardiology", "tag": "Waiting", "tone": "warn" },
+      { "initials": "03", "title": "Owen Price", "subtitle": "Dr. Iyer · Orthopedics", "tag": "Waiting", "tone": "warn" },
+      { "initials": "04", "title": "Hana Sato", "subtitle": "Dr. Cole · Pediatrics", "tag": "Checked in", "tone": "ok" }
+    ],
+    "can": ["Book & reschedule", "Check-in patients", "Basic invoices"],
+    "cannot": ["Medical records", "Process payments"]
+  },
+  {
+    "order": 6, "name": "Accountant", "slug": "finance", "greeting": "Finance overview", "scope": "Financial operations", "action": "New invoice",
+    "navs": ["Dashboard", "Invoices", "Payments", "Insurance claims", "Reports"],
+    "kpis": [
+      { "label": "Revenue MTD", "value": "{money:1280000|compact}", "note": "+9.4%" },
+      { "label": "Pending invoices", "value": "142", "note": "{money:186000|compact}" },
+      { "label": "Collected today", "value": "{money:38900|compact}", "note": "61 payments" },
+      { "label": "Claims in review", "value": "57", "note": "12 near SLA" }
+    ],
+    "chart": { "title": "Collections", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "values": [55, 68, 61, 79, 92, 48, 30] },
+    "listTitle": "Insurance claims",
+    "items": [
+      { "initials": "CL", "title": "CLM-7781 · Northstar Health", "subtitle": "{money:2140}", "tag": "Approved", "tone": "ok" },
+      { "initials": "CL", "title": "CLM-7779 · Meridian Care", "subtitle": "{money:880}", "tag": "In review", "tone": "warn" },
+      { "initials": "CL", "title": "CLM-7772 · Northstar Health", "subtitle": "{money:4310}", "tag": "Appealed", "tone": "info" },
+      { "initials": "CL", "title": "CLM-7768 · Atlas Mutual", "subtitle": "{money:615}", "tag": "Rejected", "tone": "alert" }
+    ],
+    "can": ["Process payments & refunds", "Insurance claims", "Financial reports"],
+    "cannot": ["Medical records", "Lab results"]
+  },
+  {
+    "order": 7, "name": "Lab Tech", "slug": "lab", "greeting": "Central laboratory", "scope": "Laboratory operations", "action": "Enter results",
+    "navs": ["Dashboard", "Lab orders", "Sample collection", "Result entry", "Test catalog"],
+    "kpis": [
+      { "label": "To collect", "value": "14", "note": "4 urgent" },
+      { "label": "In progress", "value": "22", "note": "avg 38 min" },
+      { "label": "To verify", "value": "9", "note": "oldest 25 min" },
+      { "label": "Completed", "value": "61", "note": "today" }
+    ],
+    "chart": { "title": "Daily workload", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "values": [48, 70, 86, 78, 64, 42, 26] },
+    "listTitle": "Pending verification",
+    "items": [
+      { "initials": "CB", "title": "CBC · Elena Marsh", "subtitle": "2 values flagged", "tag": "Flagged", "tone": "alert" },
+      { "initials": "LP", "title": "Lipid panel · Aarav Shah", "subtitle": "Entered 09:40", "tag": "Verify", "tone": "warn" },
+      { "initials": "TH", "title": "Thyroid panel · Ming Li", "subtitle": "Entered 09:22", "tag": "Verify", "tone": "warn" },
+      { "initials": "HB", "title": "HbA1c · Owen Price", "subtitle": "Released 09:05", "tag": "Released", "tone": "ok" }
+    ],
+    "can": ["Mark samples collected", "Enter results", "Test catalog"],
+    "cannot": ["Medical records", "Billing"]
+  },
+  {
+    "order": 8, "name": "Patient", "slug": "portal", "greeting": "Hi Elena", "scope": "Own data only", "action": "Quick book",
+    "navs": ["Home", "Book appointment", "My appointments", "Records", "Prescriptions", "Lab results", "Bills"],
+    "kpis": [
+      { "label": "Next visit", "value": "Tue 10:30", "note": "Dr. Mehta" },
+      { "label": "Prescriptions", "value": "2", "note": "active" },
+      { "label": "Lab results", "value": "1 new", "note": "released today" },
+      { "label": "Outstanding", "value": "{money:120|whole}", "note": "due Dec 5" }
+    ],
+    "chart": { "title": "Steps synced", "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "values": [60, 72, 54, 88, 70, 92, 66] },
+    "listTitle": "Recent activity",
+    "items": [
+      { "initials": "LB", "title": "Lipid panel released", "subtitle": "Today · 1 value flagged", "tag": "New", "tone": "info" },
+      { "initials": "RX", "title": "Atorvastatin 20 mg", "subtitle": "30 days · after dinner", "tag": "Active", "tone": "ok" },
+      { "initials": "AP", "title": "Cardiology follow-up", "subtitle": "Tue · 10:30", "tag": "Confirmed", "tone": "ok" },
+      { "initials": "IN", "title": "INV-0472", "subtitle": "{money:120} remaining", "tag": "Due", "tone": "warn" }
+    ],
+    "can": ["Book appointments", "Download reports", "Pay online"],
+    "cannot": ["Other patients' data", "Edit records"]
+  }
+]
