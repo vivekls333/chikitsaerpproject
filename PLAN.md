@@ -7,7 +7,7 @@ Source documents: `CHIKITSA-WEBSITE-BUILD-SPEC.md` (the spec, which wins when th
 | Phase | State |
 |---|---|
 | 1. Foundation | **Done (2026-11-27).** Lighthouse mobile, devtools throttling: Perf 97–98, A11y 100, BP 100, SEO 100; LCP 1.9 s, CLS 0; JS 147 kB. Simulated throttling on localhost reads 83–95 (see below). |
-| 2. Home page | **Built (2026-11-28); performance at 82–90, target ≥ 90.** All 17 sections from spec §6, every interaction working (tested in a real browser). Lighthouse mobile (simulated, 127.0.0.1): Perf 82–90, A11y 100, BP 100, SEO 100, TBT 150–360 ms, CLS 0, FCP 1.4 s. JS 163 kB (budget 180), HTML 48 kB gzipped. See "Performance work". |
+| 2. Home page | **Done (2026-11-28). Live at https://chikitsaerpproject.vercel.app.** All 17 sections from spec §6, every interaction working. **Google PageSpeed Insights (mobile, live): Performance 99, A11y 100, BP 100, SEO 100; LCP 1.1 s, FCP 1.1 s, TBT 60 ms, CLS 0.** That meets every §1 target. JS 163 kB (budget 180), HTML 48 kB gzipped. Lighthouse run on this Windows machine shows a 7–8 s "Unattributable" main-thread stall that PageSpeed (on Google's servers) does not. It's an artifact of this machine's headless Chrome, not a site problem, so judge performance with PageSpeed Insights or Lighthouse CI, not local runs. |
 | 3. CMS | Next |
 
 ### Decisions made during Phase 1 (they change parts of §1 below)
